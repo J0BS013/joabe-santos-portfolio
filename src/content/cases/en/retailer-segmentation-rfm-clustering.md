@@ -1,7 +1,7 @@
 ---
 locale: en
 slug: retailer-segmentation-rfm-clustering
-order: 5
+order: 6
 title: Retailer RFM Decisioning
 eyebrow: Customer Analytics
 description: A reproducible segmentation pipeline that turns RFM behavior into cost-aware campaign actions, validated against clustering and exposed through trusted analytical outputs.

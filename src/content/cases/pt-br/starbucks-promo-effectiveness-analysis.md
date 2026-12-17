@@ -1,7 +1,7 @@
 ---
 locale: pt-br
 slug: starbucks-promo-effectiveness-analysis
-order: 4
+order: 5
 title: Efetividade das Promoções Starbucks
 eyebrow: Decision Analytics
 description: Uma análise observacional que atribui ofertas repetidas a cada exposição, quantifica sinais econômicos e define o experimento necessário para uma decisão causal.

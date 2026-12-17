@@ -9,7 +9,7 @@ const t = copy[locale];
 const title = `${t.nav.work} — Joabe Santos`;
 ---
 <BaseLayout locale={locale} routePath="/work" title={title} description={t.workIntro}>
-  <header class="page-header container work-header"><p class="eyebrow">Portfolio · 01—06</p><h1>{t.nav.work}</h1><p class="lede">{t.workIntro}</p></header>
+  <header class="page-header container work-header"><p class="eyebrow">Portfolio · 01—07</p><h1>{t.nav.work}</h1><p class="lede">{t.workIntro}</p></header>
   <section class="selected-work container" aria-label={t.sections.selected}>
     {selectedProjects[locale].map((project, index) => (
       <article class="project-showcase" data-project={project.slug}>
@@ -21,5 +21,5 @@ const title = `${t.nav.work} — Joabe Santos`;
       </article>
     ))}
   </section>
-  <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">04—06</p><h2>{t.sections.other}</h2></div></div><div class="other-grid">{otherProjects[locale].map((project, index) => <a class="other-card" href={localizedPath(locale, `/work/${project.slug}`)}><span class="project-number">0{index + 4}</span><figure class="other-visual"><ProjectVisual slug={project.slug} alt={project.title} locale={locale} variant="product" /></figure><h3>{project.title}</h3><p>{project.body}</p><span class="other-evidence">{project.evidence}</span><span class="card-arrow" aria-hidden="true">→</span></a>)}</div></div></section>
+  <section class="section"><div class="container"><div class="section-heading"><div><p class="eyebrow">05—07</p><h2>{t.sections.other}</h2></div></div><div class="other-grid">{otherProjects[locale].map((project, index) => <a class="other-card" href={localizedPath(locale, `/work/${project.slug}`)}><span class="project-number">0{index + 5}</span><figure class="other-visual"><ProjectVisual slug={project.slug} alt={project.title} locale={locale} variant="product" /></figure><h3>{project.title}</h3><p>{project.body}</p><span class="other-evidence">{project.evidence}</span><span class="card-arrow" aria-hidden="true">→</span></a>)}</div></div></section>
 </BaseLayout>

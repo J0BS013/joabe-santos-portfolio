@@ -1,7 +1,7 @@
 ---
 locale: es
 slug: hevy-workout-etl-pipeline
-order: 6
+order: 7
 title: ETL de Entrenamientos de Hevy
 eyebrow: Data Product
 description: Un producto de datos resistente a fallos que protege el historial de entrenamientos, genera capas Medallion confiables y muestra la progresión en una aplicación interactiva.

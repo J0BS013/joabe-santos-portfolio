@@ -11,7 +11,7 @@ const caseStudies = defineCollection({
   schema: z.object({
     locale: z.enum(['en', 'pt-br', 'es']),
     slug: z.string(),
-    order: z.number().int().min(1).max(6),
+    order: z.number().int().min(1).max(7),
     title: z.string(),
     eyebrow: z.string(),
     description: z.string(),

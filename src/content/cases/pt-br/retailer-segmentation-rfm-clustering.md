@@ -1,7 +1,7 @@
 ---
 locale: pt-br
 slug: retailer-segmentation-rfm-clustering
-order: 5
+order: 6
 title: Decisões de Campanha com RFM
 eyebrow: Análise de Clientes
 description: Um pipeline reproduzível de segmentação que transforma o comportamento RFM em ações de campanha orientadas por custo, validadas com agrupamento e publicadas em resultados analíticos confiáveis.

@@ -1,7 +1,7 @@
 ---
 locale: en
 slug: hevy-workout-etl-pipeline
-order: 6
+order: 7
 title: Hevy Workout ETL
 eyebrow: Data Product
 description: A resilient API-to-dashboard data product that protects historical workout data, promotes trusted Medallion outputs and surfaces progression through an interactive app.

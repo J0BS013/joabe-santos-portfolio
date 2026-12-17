@@ -248,3 +248,5 @@ p { margin: 0 0 1.15rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+.project-showcase[data-project='commerce-discovery-lab'] { --project-bg: #e8e5fa; --project-ink: #242044; }

@@ -1,7 +1,7 @@
 ---
 locale: en
 slug: starbucks-promo-effectiveness-analysis
-order: 4
+order: 5
 title: Starbucks Promo Effectiveness
 eyebrow: Decision Analytics
 description: An observational promotion analysis that attributes repeated offers at exposure grain, quantifies economic signals and defines the experiment required for a causal decision.

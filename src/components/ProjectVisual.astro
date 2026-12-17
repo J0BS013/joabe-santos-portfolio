@@ -23,6 +23,7 @@ const visualCopy = {
 } as const;
 const v = visualCopy[locale];
 const images: Partial<Record<CaseSlug, { src: string; width: number; height: number }>> = {
+  'commerce-discovery-lab': { src: '/images/projects/commerce-discovery-lab.png', width: 1440, height: 1260 },
   'thin-file-credit-decision-engine': { src: '/images/projects/thin-file-credit-decision-engine.png', width: 1440, height: 1100 },
   'subscription-analytics-dbt': { src: '/images/projects/subscription-analytics-dbt.png', width: 1440, height: 1100 },
   'starbucks-promo-effectiveness-analysis': { src: '/images/projects/starbucks-promo-effectiveness-analysis.png', width: 1176, height: 575 },
@@ -34,7 +35,7 @@ const titleId = `title-${slug}-${variant}`;
 const descId = `desc-${slug}-${variant}`;
 ---
 
-{variant === 'product' && image ? (
+{(variant === 'product' || slug === 'commerce-discovery-lab') && image ? (
   <img class="product-shot" src={withBase(image.src)} alt={alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 ) : slug === 'thin-file-credit-decision-engine' ? (
   <svg class="data-art credit-art" viewBox="0 0 920 580" role="img" aria-labelledby={`${titleId} ${descId}`}>
