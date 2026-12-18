@@ -4,12 +4,12 @@ slug: commerce-discovery-lab
 order: 2
 title: Commerce Discovery Lab
 eyebrow: Search & Decision Science
-description: "A synthetic commerce discovery system connecting search data structures, ranking, recommendations and explicit product metrics."
+description: "A product search and recommendation demo that compares relevance, response time and simulated purchase outcomes using reproducible synthetic data."
 role: "Search engineering · evaluation · analytics"
 year: 2026
 dataKind: synthetic
 dataLabel: "Seeded synthetic commerce catalog"
-question: "How do search indexes and ranking strategies change relevance, computational cost and product decisions?"
+question: "How can a store help people find relevant products, and how can we measure whether a search change helps?"
 repoUrl: https://github.com/J0BS013/commerce-discovery-lab
 image: /images/projects/commerce-discovery-lab.png
 socialImage: /social/commerce-discovery-lab.png
@@ -19,41 +19,65 @@ evidence:
   - label: "Validation"
     value: "76 passing tests"
   - label: "Retrieval"
-    value: "Equivalent candidate sets"
+    value: "Same matching products"
   - label: "Experiment"
     value: "User-level simulated A/B"
 scope:
   - "Synthetic data and local measurements; the demo runs locally."
 ---
 
-## Decision and context
+## What this project is
 
-Commerce Discovery Lab connects product discovery algorithms with reproducible evaluation and product analytics. I built the system with AI coding assistance, covering the Python engine, API, Streamlit interface, synthetic data, tests and analytical contracts. The repository documents the implementation and its tradeoffs.
+Commerce Discovery Lab is a product search and recommendation demo built around a synthetic store catalog. People can search, filter by category, price and stock, compare two ways of ordering results, open a product and follow related recommendations.
 
-## Approach
+The project connects that experience to a practical question: does a search change make matching products faster to retrieve, more relevant to the query or more likely to lead to a purchase? It evaluates those questions separately using reproducible data, local performance measurements and a simulated experiment.
 
-The core implements a hash-map catalog, inverted index, BM25 scoring, a trie for autocomplete, bounded-heap Top-K selection, an LRU cache and a graph of items purchased together. Exact scan and indexed retrieval share matching semantics and hard stock, category and price filters. Cooccurrence and popularity use complete training orders before the temporal cutoff.
+## The product problem
 
-FastAPI serves the snapshot loaded at startup. Search and recommendation exposures receive distinct IDs, and demo clicks reference the served product. An append-only JSONL log enforces idempotence across retries and restarts. DuckDB materializes query, impression, purchase and daily marts with explicit grains and source labels.
+A store needs to decide which products to show first. Matching the words in a query is one signal; previous purchases are another. Adding purchase history may change the order without improving relevance. A faster search engine may also return the same products without changing purchase behavior.
 
-## Measured evidence
+I built the lab to make those differences inspectable. The catalog, activity and purchase outcomes are synthetic, so the results describe this controlled environment.
 
-GitHub Actions passed 76 tests on Ubuntu and 76 on Windows at the source commit below. The tiny test set contained 11 query templates. Lexical and hybrid ranking each measured 0.900 NDCG@10. On the larger demo, recommendation HitRate@10 was zero across 577 eligible sessions.
+## What I built
 
-The local demo benchmark measured warm p95 retrieval latency of 205.274 ms for a catalog scan and 2.089 ms for the inverted index with equivalent outputs. Full sort was faster than the heap on that workload, while the heap allocated less memory. Hardware, inputs and timing protocol are recorded with the runs.
+With AI coding assistance, I built the Python search engine, a FastAPI service, a Streamlit interface, the synthetic data generator, automated tests and a DuckDB analytical layer. The interface compares lexical search, based on the query's words, with hybrid search, which combines that score with purchase popularity.
 
-## Experiment and corrections
+The system also suggests search terms and recommends products using a graph of items bought together. Evaluation reports and benchmarks connect the working interface to saved, reproducible measurements. The interactive demo runs locally with Docker Compose.
 
-The optional simulator assigns synthetic users to lexical or hybrid once by a stable hash. Its primary measure is a purchase per assigned user in a fixed window, including inactive users. The demo run measured a +0.17 percentage point difference with a 95% interval from −1.64 to +1.99 points. Neither group reached the planned sample size.
+## How the system works
 
-The first remote CI failed while installing uv because the action lacked the pinned version's checksum. Explicit official checksums for Linux and Windows resolved the failure. Optional typo recovery improved the controlled typo slice, but also produced results for queries without judged positives. Category affinity tied the hybrid baseline.
+An inverted index maps words to matching products so a query can avoid scanning the entire catalog. BM25 scores how well each product's text matches the query. The hybrid strategy adds a purchase-popularity signal. Both apply the same stock, category and price filters.
 
-## Limits and local reproduction
+Supporting structures include a hash map for catalog lookup, a trie for completing search prefixes, a bounded heap for selecting the best K results and an LRU cache that retains recently used results. Purchase popularity and relationships between products use only complete training orders before a fixed time cutoff, keeping future purchases out of those signals.
 
-The catalog repeats controlled product types, and synthetic exposure choices skew popularity. These measurements establish behavior under the stated protocol. They support no claim about production conversion or real customer relevance.
+The API loads a verified data snapshot at startup. Displayed results receive identifiers so clicks can be linked to what was actually shown. An append-only JSONL event log prevents retries and restarts from counting the same event twice. DuckDB organizes queries, displayed products and purchases into analytical tables with explicit definitions for what each row represents and where it came from.
 
-The repository README provides commands to generate data, run evaluation and benchmarks, refresh analytics and start Docker Compose. The interactive demo remains local. Public reviewers can inspect the code, CI, screenshots and documented outputs.
+## Results and validation
 
-## Next step
+At the referenced source commit, GitHub Actions passed 76 tests on Ubuntu and 76 on Windows. These checks validate implementation behavior; relevance and performance come from separate saved runs.
 
-Use a licensed catalog and independently judged queries to test whether the observed relevance and memory tradeoffs hold under a broader workload.
+The small `tiny` test contained 11 distinct query templates. Lexical and hybrid search both scored **0.900 NDCG@10**. This metric measures how closely the first ten results follow the ideal relevance order, giving more weight to useful products near the top; 1 is ideal. Queries without relevant products are excluded from its average and reported separately. The equal scores show no measured relevance advantage for hybrid on this small test.
+
+On the larger `demo` test, recommendation **HitRate@10 was zero across 577 eligible sessions**. This measures the share of sessions in which at least one eligible later purchase appeared among the first ten recommendations. No session met that condition. The result does not establish useful recommendation quality under this protocol and requires further investigation before any rollout.
+
+The local `demo` benchmark measured warm **p95 retrieval latency of 205.274 ms for a catalog scan and 2.089 ms for the inverted index**, with equivalent outputs. p95 is the time at or below which 95% of measured requests completed; warm means the measurement followed a warmup. This covers product retrieval on the documented host and workload, rather than the complete page load. Full sorting was faster than heap selection on that workload, while the heap allocated less memory. The saved reports record hardware, inputs and the measurement protocol.
+
+## What the simulated experiment showed
+
+An optional A/B simulator assigns each synthetic user consistently to lexical or hybrid search. Its primary metric is the share of assigned users who make at least one purchase in a fixed window. Inactive users remain in the denominator, so a group cannot look better simply by excluding people who never searched.
+
+The measured difference was **+0.17 percentage points**, with a **95% confidence interval from −1.64 to +1.99 points**. The interval includes both a decrease and an increase, and neither group reached the planned sample size. The experiment therefore provides no clear evidence that hybrid improves purchase conversion. These outcomes are simulated, not observed customer impact.
+
+## Design choices and corrections
+
+I kept result equivalence checks before timing comparisons, so an apparent speed improvement could not come from silently returning a different answer. I also retained the baseline strategies when adding optional extensions. Typo recovery improved the controlled misspelling set, but also returned products for queries without judged relevant items. Category affinity, which uses a user's previous purchase categories, tied the hybrid baseline.
+
+The first remote continuous-integration run failed while installing uv, the dependency tool, because the pinned version lacked its required checksum. Adding the official Linux and Windows checksums corrected the installation. This was a build correction; the evaluation results remain separate evidence.
+
+## How to interpret the results
+
+The catalog repeats controlled product types, only a small query vocabulary is evaluated, and simulated exposure choices influence popularity. A faster index, passing tests and a working interface do not establish real customer relevance or commercial gains. The next step is a licensed catalog and independently judged queries, followed by validation with real users before making deployment decisions.
+
+## Explore the project
+
+The public repository includes the code, CI history, screenshots and documented results. Its README explains how to generate data, repeat evaluations and benchmarks, refresh analytics and start the local demo with Docker Compose. The demo itself remains local.
