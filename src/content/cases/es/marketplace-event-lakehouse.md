@@ -3,8 +3,8 @@ locale: es
 slug: marketplace-event-lakehouse
 order: 4
 title: Lakehouse de Eventos del Marketplace
-eyebrow: Data Engineering
-description: Un lakehouse que puede reprocesar datos sin duplicarlos y convierte eventos tardíos, repetidos o fuera de orden en métricas conciliadas de embudo e ingresos.
+eyebrow: Ingeniería de Datos
+description: Un proceso de datos de marketplace que convierte registros tardíos y duplicados en informes confiables de compras e ingresos, sin contar compras de nuevo al repetir una carga.
 role: Pipeline de eventos · calidad · modelos Gold
 year: 2026
 dataKind: generated
@@ -26,11 +26,15 @@ scope:
 
 ## Qué es este proyecto
 
-El Lakehouse de Eventos del Marketplace es un proceso en Docker con PySpark, Delta Lake y Prefect para eventos de comportamiento. Ingiere lotes con problemas, conserva la evidencia original, pone registros inválidos en cuarentena y produce modelos de pedidos, ingresos y embudo que pueden reprocesarse sin duplicar resultados.
+El Lakehouse de Eventos del Marketplace transforma registros de actividad en tablas de pedidos, ingresos y recorrido de compra. Trata retrasos, duplicados y registros inválidos, conserva la entrada original y permite repetir un lote sin contar la misma compra dos veces. Los eventos se generan para una demostración local reproducible.
+
+El embudo sigue etapas sucesivas de una compra, como añadir un artículo al carrito antes de finalizar el pedido. GMV es el valor bruto de las mercancías vendidas, diferente de los ingresos del propio marketplace. La conciliación comprueba si los totales publicados coinciden con los registros aceptados en origen.
 
 Un marketplace necesita saber dónde se abandona la jornada, cuánto GMV se creó y qué ingreso puede reconocerse. Esas decisiones solo son defendibles si el pipeline maneja duplicados, demoras y secuencias imposibles sin cambiar silenciosamente resultados anteriores.
 
 Construí el lakehouse para hacer visible la confiabilidad. El objetivo no es mostrar carpetas Bronze, Silver y Gold, sino probar que reprocesar la misma entrada no duplica hechos, que los rechazos pueden explicarse y que el embudo respeta un recorrido posible.
+
+Lakehouse es el enfoque que combina datos originales conservados con tablas analíticas estructuradas. El proceso se ejecuta en Docker: PySpark transforma registros, Delta Lake almacena tablas con actualizaciones controladas y Prefect coordina las etapas.
 
 ## Por qué los eventos son difíciles
 
@@ -50,6 +54,8 @@ El repositorio se ejecuta en Docker local y equilibra una arquitectura realista 
 
 El proceso debe preservar la evidencia original, aislar registros inválidos, permitir reconstrucciones históricas y evitar efectos secundarios al volver a ejecutarse. Gold debe conciliarse con los eventos aceptados en Silver, no con la entrada sin depurar de Bronze.
 
+Bronze, Silver y Gold nombran etapas de calidad: entrada original, registros depurados y tablas para negocio. La cuarentena es el área donde los registros rechazados quedan disponibles para inspección.
+
 ## Cómo funciona el lakehouse
 
 Bronze almacena eventos inmutables con su contenido, hora del evento, hora de ingesta y metadatos. Silver valida esquemas, normaliza campos, elimina identificadores repetidos, aplica una tolerancia de demora y envía filas inválidas o demasiado tardías a cuarentena. `MERGE` en Delta permite repetir una escritura sin duplicar resultados.
@@ -57,6 +63,8 @@ Bronze almacena eventos inmutables con su contenido, hora del evento, hora de in
 Las dimensiones usan historial de tipo 2 para encontrar la versión válida en la hora del evento. La división en sesiones organiza los recorridos. Gold produce pedidos, ingresos diarios y un embudo acumulativo en el que cada etapa requiere la anterior dentro de una secuencia válida.
 
 Prefect coordina las etapas y registra lecturas, escrituras, duplicados, demoras, rechazos, actualización de datos y alertas. La guía operativa cubre reintentos, reconstrucciones históricas y fallas comunes.
+
+Una escritura idempotente puede repetirse con la misma entrada sin cambiar el resultado. MERGE actualiza registros existentes o inserta nuevos mediante identificadores estables. El historial de tipo 2 conserva cada versión del vendedor o producto y su periodo de vigencia para recuperar los atributos válidos cuando ocurrió el evento.
 
 ## Decisiones clave
 

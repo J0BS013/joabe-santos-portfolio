@@ -4,7 +4,7 @@ slug: starbucks-promo-effectiveness-analysis
 order: 5
 title: Starbucks Promo Effectiveness
 eyebrow: Decision Analytics
-description: An observational promotion analysis that attributes repeated offers at exposure grain, quantifies economic signals and defines the experiment required for a causal decision.
+description: An analysis of repeated promotional offers that compares customer responses and reward costs, then recommends which campaign to test in a randomized experiment.
 role: Attribution · economics · experiment design
 year: 2026
 dataKind: public
@@ -30,7 +30,9 @@ scope:
 
 ## What this project is
 
-Starbucks Promo Effectiveness is an end-to-end analysis of repeated promotional exposures. It reconstructs which offer each view, transaction and completion belongs to, compares discount, BOGO and informational campaigns, and converts observational findings into a controlled-test recommendation.
+Starbucks Promo Effectiveness analyzes a public dataset of simulated customer behavior to decide which promotion deserves a controlled test. It reconstructs which offer each view, transaction and completion belongs to, compares discount, BOGO and informational campaigns, and produces figures and a decision memo. BOGO means buy one, get one; informational messages carry no completion reward.
+
+An exposure is one offer received by one customer, even if that customer receives it again later. Completion means meeting the offer's requirements within its validity window. These definitions keep repeated sends from being mistaken for independent customers or extra purchases.
 
 The useful question is not simply which offer had the highest completion rate. It is which promotion should advance to a controlled test, under what economic guardrails, and how much confidence the historical event stream supports.
 
@@ -46,19 +48,21 @@ I modeled one row per received offer, created a unique exposure identifier and a
 
 After demographic quality checks, the analysis covers 14,825 customers, 115,609 offer exposures and 10 offers. Viewing was associated with completion increasing from 35.4% to 62.2%, but a view is post-exposure behavior and cannot be used as a randomized treatment.
 
-Discount offers had the strongest observed completion association: +84.6% between the comparison groups. Under the documented reward-cost proxy, discounts produced approximately $87,670 in observed net revenue and an 89% reward-to-revenue ratio. BOGO showed a +33.9% completion association but approximately -$138,480 under the same proxy, with a -59% ratio.
+Discount offers had the strongest observed completion association: +84.6% between customers who viewed an offer and those who did not. This is a relative rate difference, not a percentage-point change or a measured treatment effect. Under the documented scenario, discounts produced approximately $87,670 after subtracting rewards from the revenue proxy, with an 89% scenario return relative to reward cost. BOGO showed a +33.9% completion association but approximately -$138,480 under the same proxy, with a -59% scenario return.
+
+The revenue proxy combines the observed completion-rate difference, the number of viewers and an assumed average ticket. The scenario return is that proxy minus reward cost, divided by reward cost. It is not accounting profit: other business costs and purchases that would have happened anyway are not established by this calculation.
 
 Those numbers describe observed behavior and scenario economics. They do not estimate incremental causal value.
 
 ## Experiment design
 
-The decision memo translates the analysis into a test plan. Eligible customers should be randomly assigned before exposure, with intention-to-treat as the primary analysis. The primary metric is incremental contribution margin per eligible customer; completion, conversion, order value and take-up are secondary metrics.
+The decision memo translates the analysis into a test plan. Eligible customers should be randomly assigned before exposure and analyzed in their original assigned groups, including those who never view the offer. This is intention-to-treat analysis. The primary metric is incremental contribution margin per eligible customer: the additional revenue after relevant variable costs compared with the control group. Completion, purchase conversion, order value and offer take-up are secondary metrics.
 
 Reward cost, contact frequency, unsubscribe behavior and adverse segment concentration act as guardrails. Scaling requires the lower confidence bound for incremental contribution margin to remain positive without breaching those limits.
 
 ## What I rejected
 
-I rejected a simple viewed-versus-not-viewed causal story. Viewing happens after assignment and is affected by customer behavior, so it introduces selection. I also rejected total attributed revenue as ROI: historical revenue can help prioritize an experiment, but without a valid counterfactual it cannot measure lift.
+I rejected a simple viewed-versus-not-viewed causal story. People who open an offer may already be more likely to buy, so that comparison cannot isolate the offer's effect. Attributed revenue also cannot establish return on investment (ROI) caused by the campaign. Measuring additional, or incremental, purchases requires a valid control group representing what would have happened without the offer.
 
 A separate synthetic experiment module demonstrates balanced assignment, treatment-effect estimation and power planning. Simulated causal outputs are never mixed with the Starbucks observations.
 

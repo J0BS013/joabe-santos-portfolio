@@ -2,8 +2,8 @@
 locale: es
 slug: commerce-discovery-lab
 order: 2
-title: Commerce Discovery Lab
-eyebrow: Search & Decision Science
+title: Laboratorio de Búsqueda y Recomendación de Productos
+eyebrow: Búsqueda y Ciencia de Decisiones
 description: "Una demo de búsqueda y recomendación de productos que compara relevancia, tiempo de respuesta y compras simuladas con datos sintéticos reproducibles."
 role: "Ingeniería de búsqueda · evaluación · analytics"
 year: 2026
@@ -28,7 +28,7 @@ scope:
 
 ## Qué es este proyecto
 
-Commerce Discovery Lab es una demo de búsqueda y recomendación de productos construida sobre el catálogo de una tienda sintética. Permite buscar, filtrar por categoría, precio y disponibilidad, comparar dos formas de ordenar los resultados, abrir un producto y explorar recomendaciones relacionadas.
+El Laboratorio de Búsqueda y Recomendación de Productos, llamado Commerce Discovery Lab en el repositorio, es una demo de búsqueda y recomendación de productos construida sobre el catálogo de una tienda sintética. Permite buscar, filtrar por categoría, precio y disponibilidad, comparar dos formas de ordenar los resultados, abrir un producto y explorar recomendaciones relacionadas.
 
 El proyecto conecta esa experiencia con una pregunta práctica: ¿un cambio en la búsqueda permite recuperar productos más rápido, mostrar resultados más relevantes o generar más compras? Cada pregunta se evalúa por separado, con datos reproducibles, mediciones locales de rendimiento y un experimento simulado.
 

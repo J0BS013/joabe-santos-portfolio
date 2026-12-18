@@ -4,7 +4,7 @@ slug: retailer-segmentation-rfm-clustering
 order: 6
 title: Retailer RFM Decisioning
 eyebrow: Customer Analytics
-description: A reproducible segmentation pipeline that turns RFM behavior into cost-aware campaign actions, validated against clustering and exposed through trusted analytical outputs.
+description: A customer-analysis pipeline that groups shoppers by purchase history and recommends retention, loyalty or reactivation actions only when the scenario's expected return covers the cost.
 role: Segmentation · campaign policy · pipeline
 year: 2026
 dataKind: public
@@ -30,7 +30,9 @@ scope:
 
 ## What this project is
 
-Retailer RFM Decisioning is a reproducible customer-analytics pipeline built on 1.04 million public retail transactions. It creates interpretable RFM segments, compares them with k-means structure and assigns a campaign action—or `do_not_target`—using explicit response, margin and contact-cost assumptions.
+Retailer RFM Decisioning turns 1.04 million public retail transactions into customer groups and a campaign-action table. Each customer receives a recommended retention, loyalty or reactivation action, or `do_not_target`, with an expected net value based on explicit response, margin and contact-cost assumptions.
+
+RFM stands for recency, frequency and monetary value: how recently a customer bought, how often they ordered and how much they spent. These measures make the groups explainable to a campaign manager. A separate grouping algorithm, k-means, checks whether similar purchase patterns also appear without the hand-defined segment rules.
 
 Segmentation matters only when it changes an action. The practical question is which customers should receive retention, loyalty or reactivation investment, and which should receive no paid contact because expected value does not justify the cost.
 
@@ -40,7 +42,7 @@ The output combines an interpretable RFM policy with a campaign decision layer. 
 
 The public Online Retail II dataset contains 1,041,670 transactions from December 2009 through December 2011. The pipeline cleans transaction semantics, resolves identified customers and produces Recency, Frequency and Monetary features for 5,878 customers.
 
-RFM quintiles create deterministic, explainable segments. K-means on transformed features is used as a validation lens rather than as an opaque replacement. Five clusters produced a local silhouette peak of 0.61 and broadly supported the behavioral structure.
+RFM quintiles divide customers into five bands for each measure, producing repeatable segment rules. K-means groups customers with similar transformed values. Five clusters produced a local silhouette peak of 0.61 and broadly supported the behavioral structure. Silhouette compares how close a customer is to their own group versus other groups; higher values indicate clearer separation. It measures grouping structure, not campaign profitability or response.
 
 ## Findings
 
@@ -48,11 +50,11 @@ Champions are only 22.0% of customers but account for 68.2% of revenue. They ave
 
 The At Risk group is strategically different: 14.0% of customers, 9.2% of revenue and £1,983.10 average spend, but 368.1 days since the last purchase. Lost customers are the largest group at 32.5%, yet contribute only 4.9% of revenue and average 1.3 orders.
 
-That concentration makes blanket campaigns wasteful. High-value inactivity deserves a different intervention from low-value one-time behavior.
+Champions are recent, frequent, high-spending customers; Loyal Customers buy regularly. At Risk and Lost identify increasing inactivity under the segment rules. The revenue concentration supports prioritizing different campaign scenarios for these groups, but does not prove which offer will cause a new purchase.
 
 ## Campaign decision layer
 
-The campaign policy combines baseline response, incremental conversion, margin, contact cost and incentive cost. These are scenario inputs stored explicitly, not claims inferred from the dataset. A customer is targeted only when the selected action has positive expected net value; otherwise the output is `do_not_target`.
+The campaign policy combines baseline response, assumed additional conversion, margin, contact cost and incentive cost. Expected net value is the probability-weighted benefit after those costs. These are scenario inputs stored explicitly, not response effects inferred from the dataset. A customer is targeted only when the selected action has positive expected net value; otherwise the output is `do_not_target`.
 
 This makes the economic trade-off reviewable. Teams can change assumptions, compare policies and see which decisions change instead of hiding business logic inside a cluster label.
 
@@ -68,4 +70,4 @@ Pandera validates data contracts, Parquet preserves typed intermediate outputs a
 
 ## What the recommendation means
 
-RFM describes past behavior and the policy evaluates transparent scenarios; neither is presented as measured incremental response or lifetime value. The recommended activation design is a segment-stratified holdout measuring incremental contribution margin, with contact pressure and opt-out rates as guardrails.
+RFM describes past behavior and the policy evaluates transparent scenarios; neither is presented as measured incremental response or lifetime value. Before activation, the recommended test randomly retains a control group within each segment. It measures the additional contribution margin caused by contact, after relevant variable costs, while monitoring contact frequency and opt-out rates. That test would determine whether the proposed actions create value.

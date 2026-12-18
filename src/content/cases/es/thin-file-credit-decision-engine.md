@@ -3,8 +3,8 @@ locale: es
 slug: thin-file-credit-decision-engine
 order: 1
 title: Motor de Decisión Crediticia para Poco Historial
-eyebrow: Decision Science
-description: Un simulador interactivo de política crediticia que combina datos disponibles al decidir, riesgos calibrados, probabilidad de aceptación y valor esperado para recomendar aprobar, verificar o rechazar.
+eyebrow: Ciencia de Decisiones
+description: Un simulador interactivo de crédito que recomienda aprobar, verificar o rechazar y muestra el monto propuesto, los riesgos estimados y el valor financiero esperado para solicitantes sintéticos.
 role: Política de crédito · modelos de riesgo · aplicación
 year: 2026
 dataKind: synthetic
@@ -18,7 +18,7 @@ imageAlt: Simulador de decisión crediticia con recomendación, estimaciones de 
 sourceCommit: 96806600894d401e71f0d572d6863ac7bcf29535
 evidence:
   - label: Diseño de validación
-    value: Out-of-time
+    value: Prueba en periodos posteriores
   - label: Objetivo de política
     value: Valor esperado
   - label: Decisiones
@@ -29,7 +29,9 @@ scope:
 
 ## Qué es este proyecto
 
-El Motor de Decisión Crediticia para Poco Historial simula de forma reproducible el recorrido completo de una política de crédito para solicitantes con pocos antecedentes crediticios. Convierte los datos disponibles al decidir en estimaciones calibradas de impago, fraude y aceptación, y recomienda aprobar, verificar o rechazar junto con un monto inicial y su valor esperado.
+El Motor de Decisión Crediticia para Poco Historial es un simulador interactivo para revisar solicitudes de personas con antecedentes crediticios limitados. Permite abrir una solicitud sintética, examinar la información disponible al recibirla y entender la recomendación de aprobar, pedir verificación adicional o rechazar, junto con un monto propuesto y su valor financiero esperado.
+
+Impago es el riesgo de no devolver el préstamo; el fraude se estima por separado. La aceptación es la probabilidad de que el cliente acepte la oferta. El valor esperado combina posibles ingresos y pérdidas, ponderados por sus probabilidades y los costos definidos. Es una estimación de escenario, sin garantía de retorno.
 
 Una probabilidad aislada no es una decisión de crédito. La pregunta operativa es a quién aprobar, cuánto ofrecer y si pedir más evidencia compensa la pérdida de conversión. Las elecciones interactúan: un umbral conservador reduce los impagos, pero puede excluir clientes rentables; un monto alto puede convertir a un solicitante aceptable en una decisión con valor negativo.
 
@@ -60,6 +62,8 @@ El proceso genera solicitudes, datos de buró, señales de flujo de caja, docume
 Para cada monto posible, la política combina aceptación, ingresos, pérdida crediticia, fraude y costo de verificación. Después elige la mejor acción con valor positivo dentro de los límites de riesgo. Una política alternativa puede compararse con la vigente sobre la misma población de un periodo posterior al entrenamiento.
 
 > El modelo describe incertidumbre. La política convierte esa incertidumbre en una acción bajo restricciones económicas y de riesgo.
+
+La calibración comprueba si las probabilidades previstas coinciden con las frecuencias observadas en la evaluación. La validación temporal, también llamada out-of-time, utiliza datos posteriores al entrenamiento para aproximar la secuencia de una decisión futura. La política vigente y la alternativa se comparan sobre la misma población.
 
 ## Decisiones clave
 

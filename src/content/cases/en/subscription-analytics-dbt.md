@@ -4,7 +4,7 @@ slug: subscription-analytics-dbt
 order: 3
 title: Subscription Analytics with dbt
 eyebrow: Analytics Engineering
-description: A dbt and DuckDB analytics product that delivers reconciled MRR, NRR, churn and cohort metrics through tested marts and an interactive dashboard.
+description: A tested subscription-reporting system with an interactive dashboard showing recurring revenue, why it changed and which customers stayed active, using synthetic data.
 role: Metric contracts · dbt models · dashboard
 year: 2026
 dataKind: synthetic
@@ -22,18 +22,20 @@ evidence:
   - label: Metric control
     value: Reconciled MRR bridge
   - label: History
-    value: SCD Type 2 snapshot
+    value: Customer change history
 scope:
   - Versioned synthetic subscription fixtures executed locally in DuckDB.
 ---
 
 ## What this project is
 
-Subscription Analytics with dbt is a self-contained analytics product for recurring-revenue reporting. It converts versioned subscription, invoice, customer and product-event data into tested marts for MRR, NRR, churn, paid revenue and cohort retention, then serves those marts through dbt documentation and an interactive dashboard.
+Subscription Analytics with dbt turns subscription, invoice, customer and product-event records into a tested recurring-revenue dashboard. A reviewer can inspect the month-end revenue balance, see the movements that explain its change and follow customer retention over time. The input data is synthetic and versioned so the same reports can be reproduced.
+
+MRR is monthly recurring revenue: the recurring value of active subscriptions expressed as a monthly amount. NRR is net revenue retention: the recurring revenue retained from an existing customer group after expansion, contraction and churn, relative to its starting revenue. New customers are excluded. Churn means customers leaving; a cohort groups customers by their entry period so retention follows the same starting population.
 
 Finance and Product need the same answer to apparently simple questions: how much recurring revenue ended the month, what changed it, and how many customers remained active. If MRR, NRR and cohort retention use inconsistent populations, every downstream decision becomes a debate about definitions.
 
-I built this project as a compact analytics product rather than a collection of SQL files. Its job is to turn versioned subscription, invoice, customer and event fixtures into reconciled marts, documented metrics, automated quality checks and a dashboard that reads only from those marts.
+I defined the metric rules and built the transformations, tests, documentation and dashboard. dbt runs and documents the SQL transformations; DuckDB is the local analytical database. The final reporting tables, called marts, provide one shared implementation of each metric.
 
 ## Why subscription metrics break
 
@@ -49,7 +51,7 @@ The repository is intentionally reproducible with dbt and DuckDB. Versioned fixt
 
 ## Design requirements
 
-The project has to run from a clean clone and produce the same result locally and in GitHub Actions. Source fixtures are synthetic and small, but the models should express patterns that transfer to a warehouse: typed staging, stable keys, explicit grains, incremental lookback, slowly changing dimensions and reconciliation tests.
+The project has to run from a clean clone and produce the same result locally and in GitHub Actions. The synthetic inputs are small, but each reporting table must define what one row represents, retain stable identifiers and verify that detailed movements add up to the reported totals. Recent event periods are reprocessed to catch delayed arrivals, and earlier customer versions are preserved for historical reporting.
 
 The dashboard is evidence of consumption, not a replacement for dbt documentation. DuckDB demonstrates the model behavior but does not establish warehouse-specific cost, concurrency or performance.
 
@@ -57,7 +59,7 @@ The dashboard is evidence of consumption, not a replacement for dbt documentatio
 
 Staging models rename and type raw fields while preserving source meaning. Intermediate models construct subscription periods, customer activity and monthly MRR movements. Marts expose subscription facts, product events, the MRR bridge, cohort retention, churn and revenue retention.
 
-The event model is incremental with a lookback window so late records can be reconsidered. A dbt snapshot maintains customer history using slowly changing dimension Type 2 semantics. Tests cover uniqueness, not-null expectations, accepted values, relationships and custom business assertions such as MRR movement reconciliation.
+The event model updates incrementally and rechecks a recent window so late records can be reconsidered. A dbt snapshot preserves each customer version with its period of validity, a technique called a slowly changing dimension Type 2. Tests cover uniqueness, missing values, accepted values, relationships and the rule that opening MRR plus movements must equal closing MRR. This reconciliation makes a discrepancy visible before it reaches the dashboard.
 
 The Streamlit app reads the resulting DuckDB marts and explains whether a value is a balance, a movement or a cohort rate. It adds no second implementation of MRR.
 
@@ -71,7 +73,7 @@ The third was to give late events a bounded lookback. A full rebuild is simple b
 
 ## Results and validation
 
-The clean-environment build completes with 76 passing dbt nodes, including models, seeds, snapshots and tests. The MRR bridge reconciles movements to the difference between opening and closing balances. Snapshot execution preserves customer history. Documentation exposes model lineage, columns and tests.
+The clean-environment build completes with 76 passing dbt nodes, including models, seeds, snapshots and tests. Nodes are executable project components, so this count is not a claim of 76 separate tests. The MRR bridge explains the change between opening and closing revenue through classified movements. Snapshot execution preserves customer history. Documentation shows how the tables depend on each other, their columns and their checks.
 
 The dashboard shows ending MRR, net revenue retention, paid revenue, cohort retention and the movement bridge. Its figures are based on synthetic fixtures and are labeled as such. They demonstrate that the marts can support a business-facing surface without moving metric logic into Python.
 

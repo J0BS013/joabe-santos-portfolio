@@ -4,7 +4,7 @@ slug: hevy-workout-etl-pipeline
 order: 7
 title: Hevy Workout ETL
 eyebrow: Data Product
-description: A resilient API-to-dashboard data product that protects historical workout data, promotes trusted Medallion outputs and surfaces progression through an interactive app.
+description: A workout dashboard backed by a tested data pipeline that protects the last complete history when an API request or file update fails.
 role: API ingestion · Medallion models · dashboard
 year: 2026
 dataKind: generated
@@ -31,7 +31,9 @@ scope:
 
 ## What this project is
 
-The project turns workout history from the Hevy API into a durable analytical product. It is both an ETL system and something tangible to use: a four-tab Streamlit dashboard for frequency, training volume, exercise progression and statistical consistency.
+Hevy Workout ETL turns personal workout records into an interactive Streamlit dashboard for frequency, training volume, exercise progression and consistency. A reviewer can select a period and inspect the four views using the published historical snapshot.
+
+ETL means extract, transform and load: retrieve records from Hevy's API, the interface provided by the service; clean and organize them; and save analytical tables for the dashboard. The engineering problem is preserving the last complete history when an update fails halfway through.
 
 The public app reads committed Gold and Analytics outputs. It never needs the private API credential, which keeps deployment safe and makes the demo reproducible.
 
@@ -39,11 +41,11 @@ The public app reads committed Gold and Analytics outputs. It never needs the pr
 
 Paginated APIs can fail after several successful pages. Saving that partial response as a new snapshot would silently erase history and produce convincing but wrong charts. The extraction therefore returns success only after every page completes.
 
-Each required page has a 15-second timeout. Only rate limits, server errors and timeouts are retried with exponential backoff; authentication and other non-recoverable errors fail immediately. New Parquet files are promoted atomically, so a failed write preserves the previous trusted snapshot.
+Each required page has a 15-second timeout. Only rate limits, server errors and timeouts are retried, with progressively longer pauses; authentication and other non-recoverable errors fail immediately. New Parquet files, which preserve column types, replace the previous files only when the write succeeds. This atomic publication preserves the last trusted snapshot after a failed write.
 
 ## Data architecture
 
-Bronze preserves the raw API-shaped history. Silver standardizes types, validates keys and rejects invalid records. Gold produces workout, exercise and muscle-group facts at documented grains. The Analytics layer derives weekly volume, personal records, exercise trends and consistency measures.
+The Medallion architecture names successive data-quality layers. Bronze preserves the original records. Silver standardizes field types, checks identifiers and rejects invalid entries. Gold organizes workout, exercise and muscle-group tables with a documented meaning for each row. Analytics derives weekly volume, personal records, exercise trends and consistency measures.
 
 The dashboard consumes only Gold and Analytics. This boundary keeps presentation logic out of ingestion and lets tests verify the same tables the user sees.
 
@@ -55,7 +57,9 @@ The UI exposes Overview, Volume, Progression and Analytics tabs. Filters change 
 
 ## Statistical layer
 
-Progression is estimated per exercise with ordinary least squares over time. Each output includes slope, R², p-value and a significance flag at p < 0.05. Weekly volume trend, personal records and coefficient-of-variation consistency provide complementary views instead of collapsing progress into one score.
+Progression is estimated per exercise by fitting a straight trend line over time using ordinary least squares (OLS). Each output includes slope, R², p-value and a significance flag at p < 0.05. The slope gives the direction and rate of change; R² describes how much of the observed variation the fitted line explains. The p-value measures compatibility with a zero-slope model under its assumptions, rather than the probability that the trend is true.
+
+The coefficient of variation compares variability with the average, helping describe consistency. Weekly volume trends and personal records provide complementary views. The 49 flagged exercise histories met the project's per-exercise statistical rule; that count does not mean 49 confirmed improvements or establish an overall result adjusted for testing many exercises.
 
 These statistics describe the recorded history. They do not prove that a training program caused a change or that every significant slope is practically meaningful.
 

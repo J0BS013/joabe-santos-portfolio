@@ -4,7 +4,7 @@ slug: marketplace-event-lakehouse
 order: 4
 title: Marketplace Event Lakehouse
 eyebrow: Data Engineering
-description: A replay-safe event lakehouse that turns duplicated, late and out-of-order marketplace events into reconciled funnel and revenue models.
+description: A marketplace data pipeline that turns delayed and duplicated activity records into reliable purchase-journey and revenue reports, without double-counting on reruns.
 role: Event pipeline · data quality · Gold models
 year: 2026
 dataKind: generated
@@ -15,7 +15,7 @@ socialImage: /social/marketplace-event-lakehouse.png
 sourceCommit: 7b5a7e037408911d5ee15fdc49b015041a21f50c
 evidence:
   - label: Reliability
-    value: Replay-safe MERGE
+    value: Reruns without duplicates
   - label: Data quality
     value: Quarantine + reconciliation
   - label: Performance
@@ -26,7 +26,9 @@ scope:
 
 ## What this project is
 
-Marketplace Event Lakehouse is a Dockerized PySpark, Delta Lake and Prefect pipeline for marketplace behavioral events. It ingests noisy event batches, preserves raw evidence, quarantines invalid records and produces replay-safe orders, revenue and sequence-aware funnel models.
+Marketplace Event Lakehouse is a data pipeline that turns marketplace activity records into order, revenue and purchase-journey tables. It handles delayed, duplicated and invalid records, preserves the original input and lets a reviewer rerun a batch without counting the same purchase twice. The events are generated for a reproducible local demonstration.
+
+A funnel follows the successive steps of a buying journey, such as adding an item to a cart before checking out. GMV, or gross merchandise value, measures the value of merchandise sold and is distinct from the marketplace's own revenue. Reconciliation checks that reported totals agree with the accepted underlying records.
 
 A marketplace operator needs to know where buyers abandon a journey, how much gross merchandise value was created and how much revenue can be recognized. Those decisions are only defensible if the pipeline handles duplicates, delayed delivery and impossible sequences without quietly changing prior results.
 
@@ -40,7 +42,7 @@ Naive counts make these problems look like business behavior. Duplicate purchase
 
 ## What I built
 
-I designed the deterministic event generator, PySpark transformations, Delta Lake tables, Prefect orchestration and business-ready Gold models. I specified data-quality rules, quarantine behavior, run metadata, service-level alerts and a benchmark artifact that can be inspected without rerunning the largest scenario.
+I designed the repeatable event generator and the pipeline running locally in Docker. PySpark transforms the records, Delta Lake stores tables with controlled updates, and Prefect coordinates the execution. The final Gold tables support business reporting. I specified data-quality rules, a quarantine area for rejected records, execution metadata, service-level alerts and a saved performance report.
 
 I also wrote the tests and runbook around recovery. The core design question was how to make the pipeline safe to retry, because retries are normal operating behavior rather than an exceptional edge case.
 
@@ -52,9 +54,9 @@ The pipeline must preserve raw evidence, isolate invalid records, support backfi
 
 ## How the lakehouse works
 
-Bronze stores immutable events with payload, event time, ingestion time and run metadata. Silver validates schemas, normalizes fields, deduplicates event identifiers, applies watermark rules and sends malformed or unacceptably late rows to quarantine. Delta `MERGE` operations make accepted writes idempotent.
+The storage approach, called a lakehouse, combines retained source data with structured analytical tables. Bronze preserves the original events and their timestamps. Silver checks required fields and types, standardizes values, removes repeated event identifiers and applies an explicit lateness cutoff, or watermark. Invalid or excessively late records go to quarantine for inspection. Delta `MERGE` updates matching records or inserts new ones; idempotence means repeating the same input leaves the result unchanged.
 
-Seller and product dimensions use slowly changing dimension Type 2 intervals so a fact can resolve the version valid at event time. Sessionization groups behavior into bounded journeys. Gold produces orders, daily revenue and a cumulative funnel in which each step requires the preceding step within the same valid sequence.
+Seller and product histories retain each version with its period of validity, known as a slowly changing dimension Type 2, so an event uses the attributes valid when it occurred. Sessionization groups activity into bounded journeys. Gold produces orders, daily revenue and a cumulative funnel in which each step requires the preceding step within the same valid sequence.
 
 Prefect coordinates the stages and records row counts, rejected rows, duplicates, late events, freshness and service-level alerts. The runbook describes retries, backfills and common failure modes.
 

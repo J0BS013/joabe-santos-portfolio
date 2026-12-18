@@ -4,7 +4,7 @@ slug: thin-file-credit-decision-engine
 order: 1
 title: Thin-File Credit Decision Engine
 eyebrow: Decision Science
-description: An interactive credit-policy simulator that combines point-in-time features, calibrated risk, take-up and expected value to recommend approve, verify or decline.
+description: An interactive credit simulator that recommends approval, extra verification or decline, showing the proposed loan amount, estimated risks and expected financial value for synthetic applicants.
 role: Credit policy · risk models · application
 year: 2026
 dataKind: synthetic
@@ -18,7 +18,7 @@ imageAlt: Credit decision simulator showing a policy recommendation, risk estima
 sourceCommit: 96806600894d401e71f0d572d6863ac7bcf29535
 evidence:
   - label: Validation design
-    value: Out-of-time
+    value: Tested on later periods
   - label: Policy objective
     value: Expected value
   - label: Decisions
@@ -29,7 +29,9 @@ scope:
 
 ## What this project is
 
-Thin-File Credit Decision Engine is a reproducible simulator of the full credit-policy path for applicants with limited bureau history. It turns decision-time data into calibrated default, fraud and take-up estimates, then recommends approval, verification or decline together with a first-loan amount and expected value.
+Thin-File Credit Decision Engine is an interactive simulator for reviewing loan applications from people with limited credit history. A reviewer can inspect a synthetic application, see the information available when it was submitted and examine a recommendation to approve, request extra verification or decline, together with a proposed loan amount and its expected financial value.
+
+Default means failing to repay; fraud is modeled separately. Take-up is the probability that the applicant accepts the offer. Expected value combines possible revenues and losses, weighted by their probabilities and the stated costs. It is a scenario estimate, not a guaranteed return.
 
 A probability score alone is not a lending decision. The operational question is which applicant to approve, how much to offer, and whether asking for more evidence is worth the conversion loss. Those choices interact: a conservative threshold reduces defaults but can reject profitable customers, while a high limit can turn an otherwise acceptable borrower into a negative-value decision.
 
@@ -55,9 +57,9 @@ Protected-class fairness, production identity verification and regulatory compli
 
 ## How the engine works
 
-The pipeline creates synthetic applications, bureau observations, cash-flow signals, document requirements and eventual outcomes. Feature generation uses only information available at each decision timestamp. Models estimate default, fraud and take-up probabilities. Calibration is checked because policy value depends on probability quality, not only ranking.
+The pipeline creates synthetic applications, bureau observations, cash-flow signals, document requirements and eventual outcomes. Feature generation uses only information available at each decision timestamp. Models estimate default, fraud and take-up probabilities. Calibration checks whether predicted probabilities agree with observed frequencies in the evaluation data; this matters because the policy uses those probabilities to value each action.
 
-For every candidate amount, the policy calculates expected value from the probability of acceptance, expected revenue, expected credit loss, fraud exposure and verification cost. It then chooses the best positive-value action under explicit risk limits. A challenger policy can be compared with the champion on the same out-of-time population.
+For every candidate amount, the policy calculates expected value from the probability of acceptance, expected revenue, expected credit loss, fraud exposure and verification cost. It then chooses the best positive-value action under explicit risk limits. The current policy (champion) and an alternative (challenger) can be compared on the same later-period population. This out-of-time validation tests data from after training, approximating the timing of a future decision.
 
 > Model scores describe uncertainty. Policy turns that uncertainty into an action under economic and risk constraints.
 

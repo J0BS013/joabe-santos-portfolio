@@ -3,8 +3,8 @@ locale: pt-br
 slug: thin-file-credit-decision-engine
 order: 1
 title: Motor de Decisão de Crédito para Pouco Histórico
-eyebrow: Decision Science
-description: Um simulador interativo de política de crédito que combina dados disponíveis no momento da decisão, risco calibrado, adesão e valor esperado para recomendar aprovação, verificação ou recusa.
+eyebrow: Ciência de Decisão
+description: Um simulador interativo de crédito que recomenda aprovação, verificação adicional ou recusa e mostra o valor proposto, os riscos estimados e o retorno financeiro esperado para candidatos sintéticos.
 role: Política de crédito · modelos de risco · simulador
 year: 2026
 dataKind: synthetic
@@ -18,7 +18,7 @@ imageAlt: Simulador de crédito com recomendação, estimativas de risco e dados
 sourceCommit: 96806600894d401e71f0d572d6863ac7bcf29535
 evidence:
   - label: Desenho de validação
-    value: Out-of-time
+    value: Teste em períodos posteriores
   - label: Objetivo da política
     value: Valor esperado
   - label: Decisões
@@ -29,9 +29,11 @@ scope:
 
 ## O que é este projeto
 
-O Motor de Decisão de Crédito para Pouco Histórico simula, de forma reproduzível, todo o processo de análise de candidatos com histórico de crédito limitado. Ele transforma os dados disponíveis naquele momento em estimativas calibradas de inadimplência, fraude e adesão; depois recomenda aprovação, verificação adicional ou recusa, com um primeiro limite e o valor esperado da decisão.
+O Motor de Decisão de Crédito para Pouco Histórico é um simulador interativo para revisar solicitações de pessoas com histórico de crédito limitado. A pessoa pode abrir uma solicitação sintética, examinar os dados disponíveis no momento do pedido e entender a recomendação de aprovar, pedir verificação adicional ou recusar, junto do valor proposto e do retorno financeiro esperado.
 
-Uma probabilidade isolada não é uma decisão de crédito. A pergunta operacional é quem aprovar, quanto oferecer e se pedir mais evidências compensa a perda de conversão. Essas escolhas interagem: um threshold conservador reduz inadimplência, mas pode excluir clientes rentáveis; um limite alto pode transformar um candidato aceitável numa decisão de valor negativo.
+Inadimplência é o risco de não pagamento; fraude é estimada separadamente. Adesão é a probabilidade de o cliente aceitar a oferta. O valor esperado combina receitas e perdas possíveis, ponderadas por suas probabilidades e pelos custos definidos. É uma estimativa de cenário, sem garantia de retorno.
+
+Uma probabilidade isolada não é uma decisão de crédito. A pergunta operacional é quem aprovar, quanto oferecer e se pedir mais evidências compensa a perda de conversão. Essas escolhas interagem: um corte conservador de risco reduz inadimplência, mas pode excluir clientes rentáveis; um limite alto pode transformar um candidato aceitável numa decisão de valor negativo.
 
 Construí o projeto para tornar essa política visível. O resultado não é apenas “risco = 12%”, mas uma ação recomendada, um valor proposto, o retorno esperado e uma justificativa verificável. Toda a carteira é sintética: o estudo demonstra método e disciplina de engenharia, não desempenho real de concessão de crédito.
 
@@ -49,7 +51,7 @@ O repositório contém comandos reproduzíveis, testes automatizados, artefatos 
 
 ## Requisitos de projeto
 
-Informações observadas depois da solicitação não podem vazar para o treinamento nem para a pontuação. O período de avaliação precisa ocorrer depois do período de treino. A ausência de dados de bureau deve ser representada explicitamente. A política também precisa ser compreensível sem exigir engenharia reversa dos modelos.
+Informações observadas depois da solicitação não podem vazar para o treinamento nem para a pontuação. O período de avaliação precisa ocorrer depois do período de treino. A ausência de dados de birô deve ser representada explicitamente. A política também precisa ser compreensível sem exigir engenharia reversa dos modelos.
 
 Análises de equidade entre grupos protegidos, verificação de identidade em produção e conformidade regulatória estão fora deste ambiente sintético e não são sugeridas pela interface nem pelos resultados.
 
@@ -60,6 +62,8 @@ O pipeline cria solicitações, informações de birô, sinais de fluxo de caixa
 Para cada valor possível, a política combina probabilidade de aceite, receita, perda de crédito, exposição a fraude e custo de verificação. Depois seleciona a melhor ação com valor positivo dentro de limites explícitos de risco. A política alternativa é comparada com a política vigente na mesma população de validação temporal.
 
 > O modelo descreve incerteza. A política transforma essa incerteza em ação sob restrições econômicas e de risco.
+
+A calibração verifica se as probabilidades previstas correspondem às frequências observadas na avaliação. A validação temporal, também chamada out-of-time, usa dados de um período posterior ao treino para aproximar o teste da sequência de uma decisão futura. A política vigente e a alternativa são comparadas na mesma população.
 
 ## Decisões de design
 
