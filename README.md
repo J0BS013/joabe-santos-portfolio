@@ -14,7 +14,7 @@ The language selector preserves the current route whenever an equivalent transla
 
 ## What is included
 
-- Four complete flagship case studies covering credit decisions, subscription analytics, marketplace events and commerce discovery.
+- Four complete flagship case studies covering credit decisions, commerce discovery, subscription analytics and marketplace events, in that presentation order.
 - Direct links to source repositories and the available live demos.
 - English, Brazilian Portuguese and Spanish routes generated statically.
 - Accessible semantic HTML, keyboard focus states, reduced-motion support, responsive layouts and search/social metadata.

@@ -1,7 +1,7 @@
 ---
 locale: pt-br
 slug: commerce-discovery-lab
-order: 4
+order: 2
 title: Commerce Discovery Lab
 eyebrow: Search & Decision Science
 description: "Um sistema de descoberta de produtos sintéticos que conecta estruturas de busca, ranking, recomendações e métricas explícitas de produto."

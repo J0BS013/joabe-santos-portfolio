@@ -1,7 +1,7 @@
 ---
 locale: en
 slug: marketplace-event-lakehouse
-order: 3
+order: 4
 title: Marketplace Event Lakehouse
 eyebrow: Data Engineering
 description: A replay-safe event lakehouse that turns duplicated, late and out-of-order marketplace events into reconciled funnel and revenue models.

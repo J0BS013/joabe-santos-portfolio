@@ -1,7 +1,7 @@
 ---
 locale: es
 slug: subscription-analytics-dbt
-order: 2
+order: 3
 title: Analítica de Suscripciones con dbt
 eyebrow: Analytics Engineering
 description: Un producto analítico con dbt y DuckDB que entrega MRR, NRR, cancelación y cohortes reconciliados mediante modelos finales probados y un panel interactivo.

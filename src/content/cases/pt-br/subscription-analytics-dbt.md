@@ -1,7 +1,7 @@
 ---
 locale: pt-br
 slug: subscription-analytics-dbt
-order: 2
+order: 3
 title: Análise de Assinaturas com dbt
 eyebrow: Analytics Engineering
 description: Um produto analítico com dbt e DuckDB que entrega métricas reconciliadas de MRR, NRR, churn e retenção por meio de modelos testados e um painel interativo.

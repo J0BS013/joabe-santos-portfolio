@@ -1,7 +1,7 @@
 ---
 locale: en
 slug: subscription-analytics-dbt
-order: 2
+order: 3
 title: Subscription Analytics with dbt
 eyebrow: Analytics Engineering
 description: A dbt and DuckDB analytics product that delivers reconciled MRR, NRR, churn and cohort metrics through tested marts and an interactive dashboard.

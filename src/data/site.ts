@@ -2,9 +2,9 @@ import type { Locale } from '../lib/i18n';
 
 export const caseSlugs = [
   'thin-file-credit-decision-engine',
+  'commerce-discovery-lab',
   'subscription-analytics-dbt',
   'marketplace-event-lakehouse',
-  'commerce-discovery-lab',
   'starbucks-promo-effectiveness-analysis',
   'retailer-segmentation-rfm-clustering',
   'hevy-workout-etl-pipeline',
@@ -242,21 +242,21 @@ export const selectedProjects: Record<Locale, Array<{
 }>> = {
   en: [
     { slug: 'thin-file-credit-decision-engine', number: '01', role: 'Decision Science', title: 'Thin-File Credit Decision Engine', question: 'Who should be approved, at what first-loan size, and when is extra verification worth the friction?', evidence: ['Out-of-time validation', 'Calibrated risk and take-up', 'Expected-value policy'] },
-    { slug: 'subscription-analytics-dbt', number: '02', role: 'Analytics Engineering', title: 'Subscription Analytics with dbt', question: 'Can Finance and Product trust MRR, NRR, churn and retention as data changes?', evidence: ['Reconciled MRR bridge', 'Fixed cohort denominator', '76 passing dbt nodes'] },
-    { slug: 'marketplace-event-lakehouse', number: '03', role: 'Data Engineering', title: 'Marketplace Event Lakehouse', question: 'How do duplicated, late and out-of-order events become trustworthy funnel and revenue metrics?', evidence: ['Replay-safe processing', 'Sequence-aware funnels', 'Measured 100k-event benchmark'] },
-    { slug: 'commerce-discovery-lab', number: '04', role: 'Search & Decision Science', title: 'Commerce Discovery Lab', question: 'How do search indexes, ranking and purchase history affect product discovery and measured relevance?', evidence: ['76 tests on Linux and Windows', 'BM25 and graph recommendations', 'Offline evaluation and simulated A/B'] },
+    { slug: 'commerce-discovery-lab', number: '02', role: 'Search & Decision Science', title: 'Commerce Discovery Lab', question: 'How do search indexes, ranking and purchase history affect product discovery and measured relevance?', evidence: ['76 tests on Linux and Windows', 'BM25 and graph recommendations', 'Offline evaluation and simulated A/B'] },
+    { slug: 'subscription-analytics-dbt', number: '03', role: 'Analytics Engineering', title: 'Subscription Analytics with dbt', question: 'Can Finance and Product trust MRR, NRR, churn and retention as data changes?', evidence: ['Reconciled MRR bridge', 'Fixed cohort denominator', '76 passing dbt nodes'] },
+    { slug: 'marketplace-event-lakehouse', number: '04', role: 'Data Engineering', title: 'Marketplace Event Lakehouse', question: 'How do duplicated, late and out-of-order events become trustworthy funnel and revenue metrics?', evidence: ['Replay-safe processing', 'Sequence-aware funnels', 'Measured 100k-event benchmark'] },
   ],
   'pt-br': [
     { slug: 'thin-file-credit-decision-engine', number: '01', role: 'Ciência de Decisão', title: 'Motor de Decisão de Crédito para Pouco Histórico', question: 'Quem aprovar, qual primeiro limite oferecer e quando uma verificação extra compensa o atrito?', evidence: ['Validação temporal', 'Risco e adesão calibrados', 'Política baseada em valor esperado'] },
-    { slug: 'subscription-analytics-dbt', number: '02', role: 'Engenharia Analítica', title: 'Análise de Assinaturas com dbt', question: 'Finanças e Produto podem confiar em MRR, NRR, churn e retenção quando os dados mudam?', evidence: ['Ponte de MRR reconciliada', 'Denominador fixo por coorte', '76 nós dbt aprovados'] },
-    { slug: 'marketplace-event-lakehouse', number: '03', role: 'Engenharia de Dados', title: 'Lakehouse de Eventos do Marketplace', question: 'Como eventos duplicados, atrasados e fora de ordem viram métricas confiáveis de funil e receita?', evidence: ['Reprocessamento seguro', 'Funil que respeita a sequência', 'Benchmark com 100 mil eventos'] },
-    { slug: 'commerce-discovery-lab', number: '04', role: 'Busca e Ciência de Decisão', title: 'Commerce Discovery Lab', question: 'Como índices de busca, ranking e histórico de compras afetam a descoberta de produtos e a relevância medida?', evidence: ['76 testes em Linux e Windows', 'BM25 e recomendações por grafo', 'Avaliação offline e A/B simulado'] },
+    { slug: 'commerce-discovery-lab', number: '02', role: 'Busca e Ciência de Decisão', title: 'Commerce Discovery Lab', question: 'Como índices de busca, ranking e histórico de compras afetam a descoberta de produtos e a relevância medida?', evidence: ['76 testes em Linux e Windows', 'BM25 e recomendações por grafo', 'Avaliação offline e A/B simulado'] },
+    { slug: 'subscription-analytics-dbt', number: '03', role: 'Engenharia Analítica', title: 'Análise de Assinaturas com dbt', question: 'Finanças e Produto podem confiar em MRR, NRR, churn e retenção quando os dados mudam?', evidence: ['Ponte de MRR reconciliada', 'Denominador fixo por coorte', '76 nós dbt aprovados'] },
+    { slug: 'marketplace-event-lakehouse', number: '04', role: 'Engenharia de Dados', title: 'Lakehouse de Eventos do Marketplace', question: 'Como eventos duplicados, atrasados e fora de ordem viram métricas confiáveis de funil e receita?', evidence: ['Reprocessamento seguro', 'Funil que respeita a sequência', 'Benchmark com 100 mil eventos'] },
   ],
   es: [
     { slug: 'thin-file-credit-decision-engine', number: '01', role: 'Ciencia de Decisiones', title: 'Motor de Decisión Crediticia para Poco Historial', question: '¿A quién aprobar, qué primer límite ofrecer y cuándo una verificación adicional compensa la fricción?', evidence: ['Validación temporal', 'Riesgo y aceptación calibrados', 'Política basada en valor esperado'] },
-    { slug: 'subscription-analytics-dbt', number: '02', role: 'Ingeniería Analítica', title: 'Analítica de Suscripciones con dbt', question: '¿Finanzas y Producto pueden confiar en MRR, NRR, churn y retención cuando cambian los datos?', evidence: ['Puente de MRR reconciliado', 'Denominador fijo por cohorte', '76 nodos dbt aprobados'] },
-    { slug: 'marketplace-event-lakehouse', number: '03', role: 'Ingeniería de Datos', title: 'Lakehouse de Eventos del Marketplace', question: '¿Cómo convertir eventos duplicados, tardíos y desordenados en métricas confiables de embudo e ingresos?', evidence: ['Reprocesamiento seguro', 'Embudo que respeta la secuencia', 'Benchmark con 100 mil eventos'] },
-    { slug: 'commerce-discovery-lab', number: '04', role: 'Búsqueda y Ciencia de Decisiones', title: 'Commerce Discovery Lab', question: '¿Cómo afectan los índices de búsqueda, el ranking y el historial de compras al descubrimiento de productos?', evidence: ['76 pruebas en Linux y Windows', 'BM25 y recomendaciones con grafos', 'Evaluación offline y A/B simulado'] },
+    { slug: 'commerce-discovery-lab', number: '02', role: 'Búsqueda y Ciencia de Decisiones', title: 'Commerce Discovery Lab', question: '¿Cómo afectan los índices de búsqueda, el ranking y el historial de compras al descubrimiento de productos?', evidence: ['76 pruebas en Linux y Windows', 'BM25 y recomendaciones con grafos', 'Evaluación offline y A/B simulado'] },
+    { slug: 'subscription-analytics-dbt', number: '03', role: 'Ingeniería Analítica', title: 'Analítica de Suscripciones con dbt', question: '¿Finanzas y Producto pueden confiar en MRR, NRR, churn y retención cuando cambian los datos?', evidence: ['Puente de MRR reconciliado', 'Denominador fijo por cohorte', '76 nodos dbt aprobados'] },
+    { slug: 'marketplace-event-lakehouse', number: '04', role: 'Ingeniería de Datos', title: 'Lakehouse de Eventos del Marketplace', question: '¿Cómo convertir eventos duplicados, tardíos y desordenados en métricas confiables de embudo e ingresos?', evidence: ['Reprocesamiento seguro', 'Embudo que respeta la secuencia', 'Benchmark con 100 mil eventos'] },
   ],
 };
 

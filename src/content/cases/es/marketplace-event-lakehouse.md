@@ -1,7 +1,7 @@
 ---
 locale: es
 slug: marketplace-event-lakehouse
-order: 3
+order: 4
 title: Lakehouse de Eventos del Marketplace
 eyebrow: Data Engineering
 description: Un lakehouse que puede reprocesar datos sin duplicarlos y convierte eventos tardíos, repetidos o fuera de orden en métricas conciliadas de embudo e ingresos.
