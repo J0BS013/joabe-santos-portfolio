@@ -23,9 +23,39 @@ const visualCopy = {
 } as const;
 const v = visualCopy[locale];
 const monetization = {
-  en: ['Explain payments', 'Evaluate the forecast', 'Plan the test'],
-  'pt-br': ['Explicar pagamentos', 'Avaliar a previsão', 'Planejar o teste'],
-  es: ['Explicar los pagos', 'Evaluar el pronóstico', 'Diseñar la prueba'],
+  en: {
+    caption: 'Changes in recorded payments',
+    previous: 'Previous month',
+    current: 'Current month',
+    components: [
+      { name: 'Volume', detail: 'Purchased plan days' },
+      { name: 'Mix', detail: 'Share of each segment' },
+      { name: 'Price', detail: 'Observed paid amount per unit' },
+    ],
+    adjustments: 'Segment entries, exits, and non-core payments complete the bridge.',
+  },
+  'pt-br': {
+    caption: 'Variação dos pagamentos registrados',
+    previous: 'Mês anterior',
+    current: 'Mês atual',
+    components: [
+      { name: 'Volume', detail: 'Dias de plano comprados' },
+      { name: 'Mix', detail: 'Participação de cada segmento' },
+      { name: 'Preço', detail: 'Valor pago por unidade' },
+    ],
+    adjustments: 'Entradas, saídas e pagamentos fora do recorte completam a decomposição.',
+  },
+  es: {
+    caption: 'Variación de los pagos registrados',
+    previous: 'Mes anterior',
+    current: 'Mes actual',
+    components: [
+      { name: 'Volumen', detail: 'Días de plan comprados' },
+      { name: 'Mezcla', detail: 'Participación de cada segmento' },
+      { name: 'Precio', detail: 'Importe pagado por unidad' },
+    ],
+    adjustments: 'Las entradas, las salidas y los pagos fuera del grupo principal completan el puente.',
+  },
 }[locale];
 const images: Partial<Record<CaseSlug, { src: string; width: number; height: number }>> = {
   'commerce-discovery-lab': { src: '/images/projects/commerce-discovery-lab.png', width: 1440, height: 1260 },
@@ -41,9 +71,19 @@ const descId = `desc-${slug}-${variant}`;
 ---
 
 {slug === 'monetization-strategy-lab' ? (
-  <div class="monetization-art" role="img" aria-label={monetization.join(' → ')}>
-    <strong>Monetization<br />Strategy Lab</strong>
-    <ol aria-hidden="true">{monetization.map((label) => <li>{label}</li>)}</ol>
+  <div class="monetization-art" aria-label={monetization.caption} role="group">
+    <p class="monetization-title">{monetization.caption}</p>
+    <div class="monetization-periods">
+      <span>{monetization.previous}</span>
+      <span aria-hidden="true">→</span>
+      <span>{monetization.current}</span>
+    </div>
+    <dl class="monetization-components">
+      {monetization.components.map(({ name, detail }) => (
+        <div><dt>{name}</dt><dd>{detail}</dd></div>
+      ))}
+    </dl>
+    <p class="monetization-adjustments">{monetization.adjustments}</p>
   </div>
 ) : (variant === 'product' || slug === 'commerce-discovery-lab') && image ? (
   <img class="product-shot" src={withBase(image.src)} alt={alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
@@ -161,15 +201,25 @@ const descId = `desc-${slug}-${variant}`;
 
 <style>
   .monetization-art {
-    display: grid; gap: clamp(1rem, 3vw, 3rem); padding: clamp(1.1rem, 4vw, 4rem);
+    display: grid; gap: 1rem; padding: clamp(1.2rem, 4vw, 3.5rem);
     background: #f4f2eb; color: #23372c; border: 1px solid #c9d7ca; border-radius: .9rem;
   }
-  .monetization-art strong { font-family: Georgia, serif; font-size: clamp(1.9rem, 5vw, 4.5rem); line-height: 1; font-weight: 400; }
-  .monetization-art ol {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
-    gap: .45rem; margin: 0; padding: 0; list-style: none;
+  .monetization-title {
+    margin: 0; font-family: Georgia, serif; font-size: clamp(1.4rem, 3.7vw, 3.2rem); line-height: 1.1;
   }
-  .monetization-art li { border-left: 3px solid #73a087; background: #e1ebdf; padding: .55rem .7rem; font-weight: 600; }
+  .monetization-periods {
+    display: flex; justify-content: space-between; align-items: center; gap: .45rem;
+    padding: .65rem 0; border-block: 1px solid #bacbbd; font-size: .86rem; font-weight: 600;
+  }
+  .monetization-periods span:nth-child(2) { color: #2d6d50; }
+  .monetization-components {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: .6rem; margin: 0;
+  }
+  .monetization-components div { border-left: 3px solid #518367; background: #e1ebdf; padding: .6rem .75rem; }
+  .monetization-components dt { font-weight: 700; }
+  .monetization-components dd, .monetization-adjustments { margin: 0; font-size: .86rem; }
+  .monetization-adjustments { color: #415b49; }
   .data-art, .product-shot { display: block; height: auto; width: 100%; }
   .data-art { border-radius: 1.35rem; }
   .product-shot { border-radius: .9rem; }
