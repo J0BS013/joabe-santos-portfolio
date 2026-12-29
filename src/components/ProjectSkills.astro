@@ -1,0 +1,9 @@
+---
+interface Props {
+  skills: string[];
+}
+
+const { skills } = Astro.props;
+---
+
+<ul class="project-skills">{skills.map((skill) => <li>{skill}</li>)}</ul>

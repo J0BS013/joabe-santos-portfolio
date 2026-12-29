@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataPortrait from './DataPortrait.astro';
 import ProjectVisual from './ProjectVisual.astro';
+import ProjectSkills from './ProjectSkills.astro';
 import { copy, otherProjects, projectLinks, selectedProjects } from '../data/site';
 import { localizedPath, withBase, type Locale } from '../lib/i18n';
 
@@ -64,6 +65,7 @@ const sectionEyebrows = locale === 'en'
           </figure>
           <div class="project-copy">
             <h3><a href={localizedPath(locale, `/work/${project.slug}`)}>{project.title}</a></h3>
+            <ProjectSkills skills={project.skills} />
             <p class="project-description">{project.description}</p>
             <div class="project-links">
               <a class="button compact" href={localizedPath(locale, `/work/${project.slug}`)}>{t.sections.viewCase} <span aria-hidden="true">→</span></a>
@@ -95,8 +97,8 @@ const sectionEyebrows = locale === 'en'
             <span class="project-number">0{index + 5}</span>
             <figure class="other-visual"><ProjectVisual slug={project.slug} alt={project.title} locale={locale} variant="thumbnail" /></figure>
             <h3>{project.title}</h3>
+            <ProjectSkills skills={project.skills} />
             <p>{project.body}</p>
-            <span class="other-evidence">{project.evidence}</span>
             <span class="card-arrow" aria-hidden="true">→</span>
           </a>
         ))}
