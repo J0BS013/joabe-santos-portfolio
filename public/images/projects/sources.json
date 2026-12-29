@@ -28,5 +28,15 @@
                                                        "repository":  "https://github.com/J0BS013/starbucks-promo-effectiveness-analysis",
                                                        "commit":  "652ff04cc5c8787233b9addbe5ee433e127f03ae",
                                                        "source":  "reports/figures/05_roi_by_type.png"
-                                                   }
+                                                   },
+    "monetization-pricing-preview.jpg": {
+        "repository": "https://github.com/J0BS013/monetization-strategy-lab",
+        "source": "Browser capture of isolated Streamlit interface preview built with the application's presentation components.",
+        "data": "No KKBox inputs or outputs. All analytical values are omitted."
+    },
+    "monetization-scenario-preview.jpg": {
+        "repository": "https://github.com/J0BS013/monetization-strategy-lab",
+        "source": "Browser capture of isolated Streamlit interface preview built with the application's presentation components.",
+        "data": "No KKBox inputs or outputs. The scenario image shows an assumption-only mathematical sensitivity."
+    }
 }

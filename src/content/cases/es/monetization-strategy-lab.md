@@ -37,6 +37,11 @@ El análisis compara meses completos y agrupa las transacciones por tramo de dur
 
 La diferencia entre el precio de lista y el pagado indica dónde investigar. Los cambios en el precio observado también pueden reflejar promociones, condiciones de pago o diferencias entre quienes decidieron comprar. El historial ayuda a formular una hipótesis concreta.
 
+<figure class="project-figure monetization-preview">
+  <a href="/joabe-santos-portfolio/images/projects/monetization-pricing-preview.jpg"><img src="/joabe-santos-portfolio/images/projects/monetization-pricing-preview.jpg" alt="Vista Pricing Intelligence con los componentes volumen, mezcla y precio y los valores ocultos." width="1280" height="601" loading="lazy" decoding="async" style="display:block; width:100%; height:auto;"></a>
+  <figcaption>Pricing Intelligence. La vista previa muestra los componentes del puente con los valores de la competición ocultos.</figcaption>
+</figure>
+
 ## Cómo evalué el pronóstico
 
 Comparé tres referencias semanales: repetir el último importe observado, promediar las cuatro semanas anteriores y ajustar una tendencia amortiguada con el método de Holt. Para cada fecha de corte utilicé solo las semanas disponibles en ese momento. Reservé las **cuatro semanas finales** para evaluar la elección del modelo por separado.
@@ -54,6 +59,11 @@ Comparé la aproximación de churn con las etiquetas oficiales para los casos ob
 El simulador parte de un mes histórico completo. Al cambiar el precio propuesto y la respuesta supuesta de la demanda, muestra cuánta exposición se puede perder antes de que un aumento deje de compensar. Esa sensibilidad identifica los supuestos que requieren un experimento.
 
 Asignaría al azar a los usuarios elegibles entre la oferta actual y una alternativa antes de la exposición. La métrica principal sería **pagos por usuario elegible**, incluyendo a quienes reciben la oferta y no compran. La renovación serviría como límite para la decisión. Antes de comenzar acordaría con Finanzas y Retención qué ganancia merece el cambio, qué pérdida de renovación se acepta y cuánta observación hace falta. El caso entrega el diseño del experimento.
+
+<figure class="project-figure monetization-preview">
+  <a href="/joabe-santos-portfolio/images/projects/monetization-scenario-preview.jpg"><img src="/joabe-santos-portfolio/images/projects/monetization-scenario-preview.jpg" alt="Scenario Lab con controles de precio y elasticidad y una matriz de sensibilidad teórica." width="1280" height="720" loading="lazy" decoding="async" style="display:block; width:100%; height:auto;"></a>
+  <figcaption>Scenario Lab. Los colores muestran cómo responde la fórmula a supuestos de precio y elasticidad, con pérdida adicional de exposición igual a cero.</figcaption>
+</figure>
 
 ## Implementación y validación
 

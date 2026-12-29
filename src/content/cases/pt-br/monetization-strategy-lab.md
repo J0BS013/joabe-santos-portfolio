@@ -37,6 +37,11 @@ Comparei meses completos e agrupei as transações por faixa de duração e mét
 
 A diferença entre preço listado e preço pago ajuda a escolher onde investigar. Uma mudança no preço observado também pode refletir diferenças nas ofertas, nas condições de pagamento ou nas pessoas que compraram. O histórico detalha o movimento e orienta a hipótese que vale testar.
 
+<figure class="project-figure monetization-preview">
+  <a href="/joabe-santos-portfolio/images/projects/monetization-pricing-preview.jpg"><img src="/joabe-santos-portfolio/images/projects/monetization-pricing-preview.jpg" alt="Tela Pricing Intelligence com os componentes volume, mix e preço e os valores ocultos." width="1280" height="601" loading="lazy" decoding="async" style="display:block; width:100%; height:auto;"></a>
+  <figcaption>Pricing Intelligence. A prévia mostra os componentes da decomposição com os valores da competição ocultos.</figcaption>
+</figure>
+
 ## Como avaliei a previsão
 
 Comparei três referências para pagamentos semanais: repetir o último valor observado, usar a média das quatro semanas anteriores e ajustar uma tendência amortecida pelo método de Holt. Repeti o exercício em vários cortes do histórico, usando apenas as semanas disponíveis em cada corte. Reservei as **quatro semanas finais** para avaliar a escolha em um período separado.
@@ -54,6 +59,11 @@ Cruzei a proxy de churn com os rótulos oficiais nos casos comparáveis. As tran
 O simulador parte de um mês completo e mostra quanto o resultado muda com o preço e a resposta assumida da demanda. Ele ajuda a discutir quanta perda de exposição eliminaria o ganho esperado de um aumento. Essa sensibilidade define quais premissas precisam ser verificadas com um teste.
 
 Eu sortearia usuários elegíveis entre a oferta atual e uma versão alternativa antes da exposição. A métrica principal seria **pagamentos por usuário elegível**, incluindo quem recebe a oferta e não compra. A taxa de renovação funcionaria como limite para a decisão. Antes de iniciar, alinharia com Finanças e Retenção o ganho mínimo relevante, a perda máxima aceitável e a janela de acompanhamento. O case entrega o desenho do experimento.
+
+<figure class="project-figure monetization-preview">
+  <a href="/joabe-santos-portfolio/images/projects/monetization-scenario-preview.jpg"><img src="/joabe-santos-portfolio/images/projects/monetization-scenario-preview.jpg" alt="Scenario Lab com controles de preço e elasticidade e matriz de sensibilidade teórica." width="1280" height="720" loading="lazy" decoding="async" style="display:block; width:100%; height:auto;"></a>
+  <figcaption>Scenario Lab. As cores mostram a resposta da fórmula a premissas hipotéticas de preço e elasticidade, com perda adicional de exposição igual a zero.</figcaption>
+</figure>
 
 ## Construção e validação
 

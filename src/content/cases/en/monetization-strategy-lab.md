@@ -37,6 +37,11 @@ The bridge compares complete months using plan-duration bands and payment method
 
 The gap between listed and paid amounts helps identify where to look. Changes in observed unit price may also reflect offers, payment conditions, or differences in who bought. The historical decomposition gives the team a specific hypothesis to investigate.
 
+<figure class="project-figure monetization-preview">
+  <a href="/joabe-santos-portfolio/images/projects/monetization-pricing-preview.jpg"><img src="/joabe-santos-portfolio/images/projects/monetization-pricing-preview.jpg" alt="Pricing Intelligence view with volume, mix, and price components and values withheld." width="1280" height="601" loading="lazy" decoding="async" style="display:block; width:100%; height:auto;"></a>
+  <figcaption>Pricing Intelligence. The preview shows the bridge components with competition values withheld.</figcaption>
+</figure>
+
 ## How I evaluated the forecast
 
 I compared three weekly forecasts: repeating the last observed value, averaging the previous four weeks, and fitting a damped Holt trend. At each historical cutoff I used only the weeks already available at that point. I held out the **final four weeks** to evaluate the selected model separately.
@@ -54,6 +59,11 @@ I matched observable cases against official churn labels. The available transact
 The simulator uses a complete historical month as a starting point. It varies the proposed price and the assumed response to show how much exposure could be lost before an increase stops paying off. That sensitivity highlights the assumptions the experiment needs to resolve.
 
 I would randomly assign eligible users to the current offer or an alternative before exposure. **Collections per eligible user** would be the primary metric, including people who received an offer and did not buy. Renewal would be the guardrail. Before launch I would agree with Finance and Retention on the minimum worthwhile gain, the largest acceptable loss in renewal, and the follow-up window. The case delivers the experiment design.
+
+<figure class="project-figure monetization-preview">
+  <a href="/joabe-santos-portfolio/images/projects/monetization-scenario-preview.jpg"><img src="/joabe-santos-portfolio/images/projects/monetization-scenario-preview.jpg" alt="Scenario Lab with price and elasticity controls and a theoretical sensitivity matrix." width="1280" height="720" loading="lazy" decoding="async" style="display:block; width:100%; height:auto;"></a>
+  <figcaption>Scenario Lab. The colors show the formula’s response to hypothetical price and elasticity assumptions with zero additional exposure loss.</figcaption>
+</figure>
 
 ## Implementation and validation
 
