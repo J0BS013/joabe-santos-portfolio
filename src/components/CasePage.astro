@@ -3,10 +3,12 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import { localizedPath, type Locale } from '../lib/i18n';
-import { copy, type CaseSlug } from '../data/site';
+import { copy, otherProjects, selectedProjects, type CaseSlug } from '../data/site';
 
 interface Props { locale: Locale; slug: CaseSlug; }
 const { locale, slug } = Astro.props;
+const project = [...selectedProjects[locale], ...otherProjects[locale]].find((item) => item.slug === slug);
+if (!project) throw new Error(`Missing project card: ${locale}/${slug}`);
 const entries = await getCollection('caseStudies', ({ data }) => data.locale === locale && data.slug === slug);
 const entry = entries[0];
 if (!entry) throw new Error(`Missing case study: ${locale}/${slug}`);
@@ -19,10 +21,10 @@ const labels = locale === 'en'
     ? { role: 'O que foi construído', year: 'Ano', data: 'Dados', evidence: 'Evidências', contents: 'Nesta página', scope: 'Escopo da evidência', question: 'Pergunta de decisão' }
     : { role: 'Qué se construyó', year: 'Año', data: 'Datos', evidence: 'Evidencia', contents: 'En esta página', scope: 'Alcance de la evidencia', question: 'Pregunta de decisión' };
 ---
-<BaseLayout locale={locale} routePath={`/work/${slug}`} title={`${data.title} — Joabe Santos`} description={data.description} image={data.socialImage ?? data.image}>
+<BaseLayout locale={locale} routePath={`/work/${slug}`} title={`${project.title} — Joabe Santos`} description={data.description} image={data.socialImage ?? data.image}>
   <header class="case-header container">
     <p class="eyebrow">0{data.order} · {data.eyebrow}</p>
-    <h1>{data.title}</h1>
+    <h1>{project.title}</h1>
     <p class="case-summary">{data.description}</p>
     <div class="case-question-block"><span>{labels.question}</span><p class="case-question">{data.question}</p></div>
     <dl class="case-meta">
