@@ -235,10 +235,15 @@ p { margin: 0 0 1.15rem; }
   .hero-capabilities { display: grid; }
   .project-showcase { border-radius: 1.25rem; padding: 1rem; }
   .project-showcase-header { grid-template-columns: auto 1fr; }
-  .project-showcase-grid { padding-top: 1.5rem; }
-  .project-copy { padding: .3rem; }
-  .project-copy h3 { font-size: 2.15rem; }
+  .project-showcase-grid { gap: 1.5rem; padding-top: 1.5rem; }
+  .project-copy { min-width: 0; }
+  .project-copy h3 { font-size: clamp(1.5rem, .625rem + 4.4vw, 2.15rem); letter-spacing: -.035em; line-height: 1.1; overflow-wrap: anywhere; }
+  .project-description { margin-block: var(--space-3); }
   .other-grid { grid-template-columns: 1fr; }
+  .other-card { padding: 1rem; }
+  .other-card h3 { line-height: 1.1; overflow-wrap: anywhere; }
+  .project-skills { gap: .4rem; margin-bottom: var(--space-3); }
+  .project-skills li { overflow-wrap: anywhere; padding-inline: .55rem; }
   .case-meta { grid-template-columns: 1fr; }
   .case-meta div + div { border-left: 0; border-top: 1px solid var(--rule); }
   .experience-timeline li { grid-template-columns: 1fr; }
