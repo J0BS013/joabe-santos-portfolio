@@ -60,12 +60,11 @@ const sectionEyebrows = locale === 'en'
         </header>
         <div class="project-showcase-grid">
           <figure class="project-visual">
-            <ProjectVisual slug={project.slug} alt={`${project.title} — ${project.evidence.join(', ')}`} locale={locale} eager={index === 0} />
+            <ProjectVisual slug={project.slug} alt={project.title} locale={locale} eager={index === 0} />
           </figure>
           <div class="project-copy">
             <h3><a href={localizedPath(locale, `/work/${project.slug}`)}>{project.title}</a></h3>
-            <p class="project-question">{project.question}</p>
-            <ul class="evidence-list">{project.evidence.map((item) => <li>{item}</li>)}</ul>
+            <p class="project-description">{project.description}</p>
             <div class="project-links">
               <a class="button compact" href={localizedPath(locale, `/work/${project.slug}`)}>{t.sections.viewCase} <span aria-hidden="true">→</span></a>
               {projectLinks[project.slug].demo && <a href={projectLinks[project.slug].demo}>{t.sections.liveDemo} ↗</a>}

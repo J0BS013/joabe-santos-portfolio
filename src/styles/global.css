@@ -80,9 +80,7 @@ p { margin: 0 0 1.15rem; }
 .project-copy h3 { font-size: clamp(2rem, 4vw, 3.85rem); }
 .project-copy h3 a { color: var(--project-ink); text-decoration: none; }
 .project-copy h3 a:hover { color: var(--accent-dark); }
-.project-question { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.35; margin-block: var(--space-4); }
-.evidence-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0 0 var(--space-4); padding: 0; }
-.evidence-list li { background: color-mix(in srgb, white 48%, transparent); border: 1px solid color-mix(in srgb, var(--project-ink) 18%, transparent); border-radius: 999px; font-size: .82rem; font-weight: 650; padding: .42rem .72rem; }
+.project-description { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.35; margin-block: var(--space-4); }
 .project-links { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; }
 .project-links > a:not(.button) { color: var(--project-ink); font-size: .9rem; font-weight: 750; }
 
