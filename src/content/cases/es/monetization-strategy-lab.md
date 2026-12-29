@@ -10,6 +10,7 @@ year: 2026
 dataKind: restricted
 dataLabel: "Datos autorizados de la competición KKBox, analizados localmente"
 question: "¿Qué cambió en los pagos de suscripción y qué oferta de renovación merece una prueba?"
+repoUrl: https://github.com/J0BS013/monetization-strategy-lab
 sourceCommit: 51efa816bd86383a99f8b7f0ff107caeabbe0089
 evidence:
   - label: "Analítica de precios"

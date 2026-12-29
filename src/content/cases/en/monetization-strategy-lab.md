@@ -10,6 +10,7 @@ year: 2026
 dataKind: restricted
 dataLabel: "Authorized KKBox competition data, analyzed locally"
 question: "What moved subscription payments, and which renewal offer is worth testing?"
+repoUrl: https://github.com/J0BS013/monetization-strategy-lab
 sourceCommit: 51efa816bd86383a99f8b7f0ff107caeabbe0089
 evidence:
   - label: "Collection drivers"
