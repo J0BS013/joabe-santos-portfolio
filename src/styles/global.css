@@ -21,8 +21,8 @@
 }
 
 * { box-sizing: border-box; }
-html { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 100%; line-height: 1.55; scroll-behavior: smooth; }
-body { margin: 0; min-width: 20rem; overflow-x: hidden; }
+html { background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 100%; line-height: 1.55; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; overflow-x: hidden; }
 img, svg { display: block; max-width: 100%; }
 a { color: var(--accent-dark); text-decoration-thickness: .08em; text-underline-offset: .2em; }
 a:hover { color: var(--accent); }
@@ -134,7 +134,7 @@ p { margin: 0 0 1.15rem; }
 .work-header .eyebrow, .work-header h1 { grid-column: 1; }
 .work-header .lede { align-self: end; grid-column: 2; grid-row: 1 / span 2; }
 .case-header { padding-block: var(--space-5); }
-.case-header h1 { font-size: clamp(2.8rem, 7vw, 6.5rem); max-width: 13ch; }
+.case-header h1 { font-size: clamp(2.8rem, 7vw, 6.5rem); max-width: 13ch; overflow-wrap: anywhere; }
 .case-summary { color: var(--muted); font-size: clamp(1.15rem, 2vw, 1.45rem); margin-top: var(--space-3); max-width: 54ch; }
 .case-question-block { border-left: 3px solid var(--accent); margin-top: var(--space-4); padding-left: var(--space-3); }
 .case-question-block > span { color: var(--accent-dark); font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -152,7 +152,7 @@ p { margin: 0 0 1.15rem; }
 .case-aside { align-self: start; position: sticky; top: 7rem; }
 .case-aside ul { list-style: none; padding: 0; }
 .case-aside li { border-top: 1px solid var(--rule); padding-block: .65rem; }
-.prose { max-width: var(--reading); }
+.prose { max-width: var(--reading); min-width: 0; overflow-wrap: anywhere; }
 .prose h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); margin: 3.5rem 0 1.1rem; }
 .prose h2:first-child { margin-top: 0; }
 .prose h3 { font-size: 1.35rem; margin: 2.5rem 0 .75rem; }
@@ -222,6 +222,10 @@ p { margin: 0 0 1.15rem; }
   .resume-note { max-width: 42rem; }
 }
 
+@media (max-width: 42rem) {
+  html { scroll-padding-top: 7rem; }
+}
+
 @media (max-width: 38rem) {
   :root { --space-6: 4.75rem; }
   .container { width: min(calc(100% - 1.25rem), var(--max)); }
@@ -244,8 +248,16 @@ p { margin: 0 0 1.15rem; }
   .other-card h3 { line-height: 1.1; overflow-wrap: anywhere; }
   .project-skills { gap: .4rem; margin-bottom: var(--space-3); }
   .project-skills li { overflow-wrap: anywhere; padding-inline: .55rem; }
-  .case-meta { grid-template-columns: 1fr; }
+  .about-hero h1 { font-size: clamp(2.15rem, 8.75vw, 3rem); max-width: none; overflow-wrap: anywhere; }
+  .case-header { padding-block: var(--space-4); }
+  .case-header h1 { font-size: clamp(1.875rem, 7.5vw, 2.75rem); line-height: 1.08; max-width: none; }
+  .case-question-block { margin-top: var(--space-3); padding-left: var(--space-2); }
+  .case-meta { grid-template-columns: 1fr; margin-top: var(--space-4); }
+  .case-meta div { padding: .75rem var(--space-2); }
   .case-meta div + div { border-left: 0; border-top: 1px solid var(--rule); }
+  .case-body { gap: var(--space-4); padding-top: var(--space-4); }
+  .case-aside nav li { padding-block: 0; }
+  .case-aside nav a { align-items: center; display: flex; min-height: 44px; padding-block: .45rem; }
   .experience-timeline li { grid-template-columns: 1fr; }
   .principles-grid, .language-grid { grid-template-columns: 1fr; }
   .education-list { grid-template-columns: 1fr; }

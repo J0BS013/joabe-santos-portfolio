@@ -27,5 +27,9 @@ const labels = {
   strong, span { display: block; }
   span { color: var(--muted); }
   nav { display: flex; flex-wrap: wrap; gap: 1rem; }
-  @media (max-width: 42rem) { .footer-inner { grid-template-columns: 1fr; } }
+  @media (max-width: 42rem) {
+    .footer-inner { gap: 1rem; grid-template-columns: 1fr; }
+    nav { gap: .5rem 1rem; }
+    nav a { align-items: center; display: flex; min-height: 44px; }
+  }
 </style>

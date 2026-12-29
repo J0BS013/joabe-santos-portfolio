@@ -1,9 +1,10 @@
 ---
-import { localeLabels, locales, localizedPath, type Locale } from '../lib/i18n';
+import { htmlLang, localeLabels, locales, localizedPath, type Locale } from '../lib/i18n';
 
 interface Props { locale: Locale; routePath: string; }
 const { locale, routePath } = Astro.props;
-const navigationLabel = locale === 'en' ? 'Language' : locale === 'pt-br' ? 'Idioma' : 'Idioma';
+const navigationLabel = locale === 'en' ? 'Language' : 'Idioma';
+const languageNames = { en: 'English', 'pt-br': 'Português', es: 'Español' };
 ---
 
 <nav class="language-switcher" aria-label={navigationLabel}>
@@ -11,7 +12,9 @@ const navigationLabel = locale === 'en' ? 'Language' : locale === 'pt-br' ? 'Idi
     <a
       href={localizedPath(item, routePath)}
       aria-current={item === locale ? 'page' : undefined}
-      lang={item === 'pt-br' ? 'pt-BR' : item}
+      aria-label={languageNames[item]}
+      hreflang={htmlLang[item]}
+      lang={htmlLang[item]}
     >{localeLabels[item]}</a>
   ))}
 </nav>
@@ -20,4 +23,8 @@ const navigationLabel = locale === 'en' ? 'Language' : locale === 'pt-br' ? 'Idi
   .language-switcher { align-items: center; display: flex; gap: 0.2rem; }
   a, a:hover, a:focus, a:visited { border-bottom: 0 !important; color: var(--muted); font-family: var(--mono); font-size: 0.76rem; font-weight: 700; padding: .3rem .48rem; text-decoration: none !important; }
   a[aria-current='page'] { background: #f1e7df; border-radius: 999px; color: var(--accent-dark); text-decoration: none !important; }
+  @media (max-width: 42rem) {
+    .language-switcher { gap: .1rem; }
+    a { align-items: center; display: inline-flex; justify-content: center; min-height: 44px; min-width: 44px; padding: 0; }
+  }
 </style>

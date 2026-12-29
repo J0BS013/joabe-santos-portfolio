@@ -16,7 +16,7 @@ const navItems = [
 <header>
   <div class="header-inner container">
     <a class="brand" href={localizedPath(locale, '/')}><span class="brand-mark" aria-hidden="true">JS</span><span>Joabe Santos</span></a>
-    <nav class="primary-nav" aria-label={navigationLabel}>{navItems.map((item) => <a href={localizedPath(locale, item.route)} aria-current={routePath === item.route ? 'page' : undefined}>{item.label}</a>)}</nav>
+    <nav class="primary-nav" aria-label={navigationLabel}>{navItems.map((item) => <a href={localizedPath(locale, item.route)} aria-current={routePath === item.route ? 'page' : item.route === '/work' && routePath.startsWith('/work/') ? 'location' : undefined}>{item.label}</a>)}</nav>
     <LanguageSwitcher locale={locale} routePath={routePath} />
   </div>
 </header>
@@ -27,11 +27,13 @@ const navItems = [
   .brand-mark { align-items: center; background: var(--ink); border-radius: 50%; color: white; display: inline-flex; font-family: var(--mono); font-size: .65rem; height: 2rem; justify-content: center; letter-spacing: -.04em; width: 2rem; }
   .primary-nav { display: flex; gap: 1.6rem; }
   .primary-nav a { color: var(--muted); font-size: .92rem; font-weight: 650; text-decoration: none; }
-  .primary-nav a:hover, .primary-nav a[aria-current='page'] { color: var(--ink); }
-  .primary-nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45rem; }
+  .primary-nav a:hover, .primary-nav a[aria-current] { color: var(--ink); }
+  .primary-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .45rem; }
   @media (max-width: 42rem) {
-    .header-inner { gap: .65rem 1rem; grid-template-columns: 1fr auto; padding-block: .7rem; }
-    .primary-nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
-    .brand-mark { height: 1.8rem; width: 1.8rem; }
+    .header-inner { gap: .1rem .5rem; grid-template-columns: minmax(0, 1fr) auto; min-height: 0; padding-block: .35rem; }
+    .brand { gap: .45rem; min-height: 44px; }
+    .brand-mark { flex: none; height: 1.8rem; width: 1.8rem; }
+    .primary-nav { display: grid; gap: .125rem; grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .primary-nav a { align-items: center; display: flex; font-size: clamp(.78rem, 4vw, .92rem); justify-content: center; min-height: 44px; text-align: center; text-wrap: balance; }
   }
 </style>
