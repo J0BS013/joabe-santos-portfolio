@@ -69,7 +69,7 @@ const sectionEyebrows = locale === 'en'
             <div class="project-links">
               <a class="button compact" href={localizedPath(locale, `/work/${project.slug}`)}>{t.sections.viewCase} <span aria-hidden="true">→</span></a>
               {projectLinks[project.slug].demo && <a href={projectLinks[project.slug].demo}>{t.sections.liveDemo} ↗</a>}
-              <a href={projectLinks[project.slug].repo}>{t.sections.repository} ↗</a>
+              {projectLinks[project.slug].repo && <a href={projectLinks[project.slug].repo}>{t.sections.repository} ↗</a>}
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@ const sectionEyebrows = locale === 'en'
 
   <section class="section">
     <div class="container">
-      <div class="section-heading"><div><p class="eyebrow">05—07 · {sectionEyebrows.applied}</p><h2>{t.sections.other}</h2></div><a class="text-link" href={localizedPath(locale, '/work')}>{t.sections.allWork} →</a></div>
+      <div class="section-heading"><div><p class="eyebrow">05—08 · {sectionEyebrows.applied}</p><h2>{t.sections.other}</h2></div><a class="text-link" href={localizedPath(locale, '/work')}>{t.sections.allWork} →</a></div>
       <div class="other-grid">
         {otherProjects[locale].map((project, index) => (
           <a class="other-card" href={localizedPath(locale, `/work/${project.slug}`)}>

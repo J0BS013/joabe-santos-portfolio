@@ -22,6 +22,11 @@ const visualCopy = {
   },
 } as const;
 const v = visualCopy[locale];
+const monetization = {
+  en: ['Explain payments', 'Evaluate the forecast', 'Plan the test'],
+  'pt-br': ['Explicar pagamentos', 'Avaliar a previsão', 'Planejar o teste'],
+  es: ['Explicar los pagos', 'Evaluar el pronóstico', 'Diseñar la prueba'],
+}[locale];
 const images: Partial<Record<CaseSlug, { src: string; width: number; height: number }>> = {
   'commerce-discovery-lab': { src: '/images/projects/commerce-discovery-lab.png', width: 1440, height: 1260 },
   'thin-file-credit-decision-engine': { src: '/images/projects/thin-file-credit-decision-engine.png', width: 1440, height: 1100 },
@@ -35,7 +40,12 @@ const titleId = `title-${slug}-${variant}`;
 const descId = `desc-${slug}-${variant}`;
 ---
 
-{(variant === 'product' || slug === 'commerce-discovery-lab') && image ? (
+{slug === 'monetization-strategy-lab' ? (
+  <div class="monetization-art" role="img" aria-label={monetization.join(' → ')}>
+    <strong>Monetization<br />Strategy Lab</strong>
+    <ol aria-hidden="true">{monetization.map((label) => <li>{label}</li>)}</ol>
+  </div>
+) : (variant === 'product' || slug === 'commerce-discovery-lab') && image ? (
   <img class="product-shot" src={withBase(image.src)} alt={alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 ) : slug === 'thin-file-credit-decision-engine' ? (
   <svg class="data-art credit-art" viewBox="0 0 920 580" role="img" aria-labelledby={`${titleId} ${descId}`}>
@@ -150,6 +160,16 @@ const descId = `desc-${slug}-${variant}`;
 )}
 
 <style>
+  .monetization-art {
+    display: grid; gap: clamp(1rem, 3vw, 3rem); padding: clamp(1.1rem, 4vw, 4rem);
+    background: #f4f2eb; color: #23372c; border: 1px solid #c9d7ca; border-radius: .9rem;
+  }
+  .monetization-art strong { font-family: Georgia, serif; font-size: clamp(1.9rem, 5vw, 4.5rem); line-height: 1; font-weight: 400; }
+  .monetization-art ol {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    gap: .45rem; margin: 0; padding: 0; list-style: none;
+  }
+  .monetization-art li { border-left: 3px solid #73a087; background: #e1ebdf; padding: .55rem .7rem; font-weight: 600; }
   .data-art, .product-shot { display: block; height: auto; width: 100%; }
   .data-art { border-radius: 1.35rem; }
   .product-shot { border-radius: .9rem; }

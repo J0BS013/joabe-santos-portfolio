@@ -8,11 +8,13 @@ export const caseSlugs = [
   'starbucks-promo-effectiveness-analysis',
   'retailer-segmentation-rfm-clustering',
   'hevy-workout-etl-pipeline',
+  'monetization-strategy-lab',
 ] as const;
 
 export type CaseSlug = (typeof caseSlugs)[number];
 
-export const projectLinks: Record<CaseSlug, { repo: string; demo?: string }> = {
+export const projectLinks: Record<CaseSlug, { repo?: string; demo?: string }> = {
+  'monetization-strategy-lab': {},
   'commerce-discovery-lab': { repo: 'https://github.com/J0BS013/commerce-discovery-lab' },
   'thin-file-credit-decision-engine': {
     repo: 'https://github.com/J0BS013/thin-file-credit-decision-engine',
@@ -265,15 +267,18 @@ export const otherProjects: Record<Locale, Array<{ slug: CaseSlug; title: string
     { title: 'Starbucks Promo Effectiveness', body: 'Analyzes 115,609 received offers to compare discount, buy-one-get-one and informational campaigns, then plans a controlled test of additional margin.', evidence: 'Repeated-offer attribution · Test plan', slug: 'starbucks-promo-effectiveness-analysis' },
     { title: 'Retailer RFM Decisioning', body: 'Segments 5,878 customers by recency, purchase frequency and spend, then assigns campaign actions according to expected net value.', evidence: '5,878 customers · 68.2% revenue in Champions', slug: 'retailer-segmentation-rfm-clustering' },
     { title: 'Hevy Workout ETL', body: 'Retrieves and organizes workout history, protects the last complete data during failed updates, and serves an interactive progression dashboard.', evidence: '56 tests · Interactive historical dashboard', slug: 'hevy-workout-etl-pipeline' },
+    {"slug": "monetization-strategy-lab", "title": "Monetization Strategy Lab", "body": "Explain changes in subscription payments, evaluate a forecast and plan a renewal experiment.", "evidence": "Price, volume and mix · Renewal experiment"},
   ],
   'pt-br': [
     { title: 'Efetividade das Promoções Starbucks', body: 'Analisa 115.609 ofertas recebidas para comparar descontos, compre um e ganhe outro e mensagens informativas, e planeja um teste controlado de margem adicional.', evidence: 'Atribuição de ofertas repetidas · Plano de teste', slug: 'starbucks-promo-effectiveness-analysis' },
     { title: 'Decisões de Campanha com RFM', body: 'Segmenta 5.878 clientes por recência, frequência e valor gasto e recomenda ações de campanha de acordo com o retorno líquido esperado.', evidence: '5.878 clientes · 68,2% da receita em Champions', slug: 'retailer-segmentation-rfm-clustering' },
     { title: 'ETL de Treinos do Hevy', body: 'Extrai e organiza o histórico de treinos, preserva os últimos dados completos quando uma atualização falha e alimenta um painel interativo de evolução.', evidence: '56 testes · Painel histórico interativo', slug: 'hevy-workout-etl-pipeline' },
+    {"slug": "monetization-strategy-lab", "title": "Monetization Strategy Lab", "body": "Explica a variação dos pagamentos de assinatura, avalia previsões e propõe um teste de renovação.", "evidence": "Preço, volume e mix · Experimento de renovação"},
   ],
   es: [
     { title: 'Efectividad de las Promociones de Starbucks', body: 'Analiza 115.609 ofertas recibidas para comparar descuentos, compra uno y recibe otro gratis y mensajes informativos, y planifica una prueba controlada de margen adicional.', evidence: 'Atribución de ofertas repetidas · Plan de prueba', slug: 'starbucks-promo-effectiveness-analysis' },
     { title: 'Decisiones de Campaña con RFM', body: 'Segmenta 5.878 clientes por recencia, frecuencia y gasto, y recomienda acciones de campaña según el valor neto esperado.', evidence: '5.878 clientes · 68,2% de ingresos en Champions', slug: 'retailer-segmentation-rfm-clustering' },
     { title: 'ETL de Entrenamientos de Hevy', body: 'Extrae y organiza el historial, conserva los últimos datos completos cuando falla una actualización y alimenta un panel interactivo de evolución del entrenamiento.', evidence: '56 pruebas · Panel histórico interactivo', slug: 'hevy-workout-etl-pipeline' },
+    {"slug": "monetization-strategy-lab", "title": "Monetization Strategy Lab", "body": "Explica la variación de pagos de suscripción, evalúa pronósticos y propone una prueba de renovación.", "evidence": "Precio, volumen y mezcla · Experimento de renovación"},
   ],
 };
