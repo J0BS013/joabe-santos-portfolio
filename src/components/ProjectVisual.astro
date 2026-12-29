@@ -2,7 +2,7 @@
 import type { CaseSlug } from '../data/site';
 import { withBase, type Locale } from '../lib/i18n';
 
-interface Props { slug: CaseSlug; alt: string; locale?: Locale; eager?: boolean; variant?: 'data' | 'product'; }
+interface Props { slug: CaseSlug; alt: string; locale?: Locale; eager?: boolean; variant?: 'data' | 'product' | 'thumbnail'; }
 const { slug, alt, locale = 'en', eager = false, variant = 'data' } = Astro.props;
 const visualCopy = {
   en: {
@@ -25,6 +25,7 @@ const v = visualCopy[locale];
 const monetization = {
   en: {
     caption: 'Changes in recorded payments',
+    thumbnailAlt: 'Scenario Lab preview with price controls and a theoretical sensitivity matrix',
     previous: 'Previous month',
     current: 'Current month',
     components: [
@@ -36,6 +37,7 @@ const monetization = {
   },
   'pt-br': {
     caption: 'Variação dos pagamentos registrados',
+    thumbnailAlt: 'Prévia do simulador com controles de preço e matriz de sensibilidade teórica',
     previous: 'Mês anterior',
     current: 'Mês atual',
     components: [
@@ -47,6 +49,7 @@ const monetization = {
   },
   es: {
     caption: 'Variación de los pagos registrados',
+    thumbnailAlt: 'Vista previa del simulador con controles de precio y matriz de sensibilidad teórica',
     previous: 'Mes anterior',
     current: 'Mes actual',
     components: [
@@ -58,6 +61,7 @@ const monetization = {
   },
 }[locale];
 const images: Partial<Record<CaseSlug, { src: string; width: number; height: number }>> = {
+  'monetization-strategy-lab': { src: '/images/projects/monetization-scenario-preview.jpg', width: 1280, height: 720 },
   'commerce-discovery-lab': { src: '/images/projects/commerce-discovery-lab.png', width: 1440, height: 1260 },
   'thin-file-credit-decision-engine': { src: '/images/projects/thin-file-credit-decision-engine.png', width: 1440, height: 1100 },
   'subscription-analytics-dbt': { src: '/images/projects/subscription-analytics-dbt.png', width: 1440, height: 1100 },
@@ -70,7 +74,7 @@ const titleId = `title-${slug}-${variant}`;
 const descId = `desc-${slug}-${variant}`;
 ---
 
-{slug === 'monetization-strategy-lab' ? (
+{slug === 'monetization-strategy-lab' && variant !== 'thumbnail' ? (
   <div class="monetization-art" aria-label={monetization.caption} role="group">
     <p class="monetization-title">{monetization.caption}</p>
     <div class="monetization-periods">
@@ -85,8 +89,8 @@ const descId = `desc-${slug}-${variant}`;
     </dl>
     <p class="monetization-adjustments">{monetization.adjustments}</p>
   </div>
-) : (variant === 'product' || slug === 'commerce-discovery-lab') && image ? (
-  <img class="product-shot" src={withBase(image.src)} alt={alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (variant === 'product' || variant === 'thumbnail' || slug === 'commerce-discovery-lab') && image ? (
+  <img class="product-shot" src={withBase(image.src)} alt={slug === 'monetization-strategy-lab' ? monetization.thumbnailAlt : alt} width={image.width} height={image.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 ) : slug === 'thin-file-credit-decision-engine' ? (
   <svg class="data-art credit-art" viewBox="0 0 920 580" role="img" aria-labelledby={`${titleId} ${descId}`}>
     <title id={titleId}>{alt}</title>

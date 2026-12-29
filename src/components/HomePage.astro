@@ -94,7 +94,7 @@ const sectionEyebrows = locale === 'en'
         {otherProjects[locale].map((project, index) => (
           <a class="other-card" href={localizedPath(locale, `/work/${project.slug}`)}>
             <span class="project-number">0{index + 5}</span>
-            <figure class="other-visual"><ProjectVisual slug={project.slug} alt={project.title} locale={locale} variant="product" /></figure>
+            <figure class="other-visual"><ProjectVisual slug={project.slug} alt={project.title} locale={locale} variant="thumbnail" /></figure>
             <h3>{project.title}</h3>
             <p>{project.body}</p>
             <span class="other-evidence">{project.evidence}</span>

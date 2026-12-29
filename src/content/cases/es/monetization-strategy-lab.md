@@ -2,7 +2,7 @@
 locale: es
 slug: monetization-strategy-lab
 order: 8
-title: Monetization Strategy Lab
+title: Laboratorio de Monetización
 eyebrow: "Analítica de precios"
 description: "Un laboratorio de precios de suscripción que concilia la variación de pagos, evalúa pronósticos en semanas reservadas y ayuda a diseñar un experimento de renovación."
 role: "Métricas financieras · pronósticos · diseño experimental"
