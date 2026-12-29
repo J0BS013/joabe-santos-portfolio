@@ -16,14 +16,12 @@ socialImage: /social/commerce-discovery-lab.png
 imageAlt: Commerce Discovery Lab interface comparing lexical and hybrid search results.
 sourceCommit: 9b6e7dfe5d69f380fb559e6144b2c6a25313bd6b
 evidence:
-  - label: "Validation"
-    value: "76 passing tests"
   - label: "Retrieval"
     value: "Same matching products"
   - label: "Experiment"
     value: "User-level simulated A/B"
 scope:
-  - "Synthetic data and local measurements; the demo runs locally."
+  - "Data are synthetic and timings are measured locally."
 ---
 
 ## What this project is
@@ -42,7 +40,7 @@ I built the lab to make those differences inspectable. The catalog, activity and
 
 With AI coding assistance, I built the Python search engine, a FastAPI service, a Streamlit interface, the synthetic data generator, automated tests and a DuckDB analytical layer. The interface compares lexical search, based on the query's words, with hybrid search, which combines that score with purchase popularity.
 
-The system also suggests search terms and recommends products using a graph of items bought together. Evaluation reports and benchmarks connect the working interface to saved, reproducible measurements. The interactive demo runs locally with Docker Compose.
+The system also suggests search terms and recommends products using a graph of items bought together. Evaluation reports and benchmarks connect the working interface to saved, reproducible measurements.
 
 ## How the system works
 
@@ -53,8 +51,6 @@ Supporting structures include a hash map for catalog lookup, a trie for completi
 The API loads a verified data snapshot at startup. Displayed results receive identifiers so clicks can be linked to what was actually shown. An append-only JSONL event log prevents retries and restarts from counting the same event twice. DuckDB organizes queries, displayed products and purchases into analytical tables with explicit definitions for what each row represents and where it came from.
 
 ## Results and validation
-
-At the referenced source commit, GitHub Actions passed 76 tests on Ubuntu and 76 on Windows. These checks validate implementation behavior; relevance and performance come from separate saved runs.
 
 The small `tiny` test contained 11 distinct query templates. Lexical and hybrid search both scored **0.900 NDCG@10**. This metric measures how closely the first ten results follow the ideal relevance order, giving more weight to useful products near the top; 1 is ideal. Queries without relevant products are excluded from its average and reported separately. The equal scores show no measured relevance advantage for hybrid on this small test.
 
@@ -80,4 +76,4 @@ The catalog repeats controlled product types, only a small query vocabulary is e
 
 ## Explore the project
 
-The public repository includes the code, CI history, screenshots and documented results. Its README explains how to generate data, repeat evaluations and benchmarks, refresh analytics and start the local demo with Docker Compose. The demo itself remains local.
+The public repository includes the code, CI history, screenshots and documented results. Its README explains how to generate data, repeat evaluations and benchmarks, refresh analytics and run the interface.

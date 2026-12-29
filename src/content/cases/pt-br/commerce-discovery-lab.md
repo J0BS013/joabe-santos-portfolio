@@ -16,14 +16,12 @@ socialImage: /social/commerce-discovery-lab.png
 imageAlt: Interface do Commerce Discovery Lab comparando resultados de busca lexical e híbrida.
 sourceCommit: 9b6e7dfe5d69f380fb559e6144b2c6a25313bd6b
 evidence:
-  - label: "Validação"
-    value: "76 testes aprovados"
   - label: "Recuperação"
     value: "Mesmos produtos encontrados"
   - label: "Experimento"
     value: "A/B simulado por usuário"
 scope:
-  - "Dados sintéticos e medições locais; a demo roda localmente."
+  - "Dados sintéticos e medições locais."
 ---
 
 ## O que é este projeto
@@ -42,7 +40,7 @@ Construí o laboratório para permitir a inspeção dessas diferenças. O catál
 
 Com assistência de IA para programação, construí o motor de busca em Python, um serviço FastAPI, a interface Streamlit, o gerador de dados sintéticos, os testes automatizados e a camada analítica em DuckDB. A interface compara a busca lexical, baseada nas palavras da consulta, com a busca híbrida, que combina essa pontuação com a popularidade de compras.
 
-O sistema também sugere termos de busca e recomenda produtos usando um grafo que conecta itens comprados juntos. Relatórios de avaliação e testes de desempenho ligam a interface a medições salvas e reproduzíveis. A demo interativa roda localmente com Docker Compose.
+O sistema também sugere termos de busca e recomenda produtos usando um grafo que conecta itens comprados juntos. Relatórios de avaliação e testes de desempenho ligam a interface a medições salvas e reproduzíveis.
 
 ## Como o sistema funciona
 
@@ -53,8 +51,6 @@ As estruturas de apoio incluem um hash map para consultar o catálogo, uma trie 
 A API carrega uma versão verificada dos dados na inicialização. Os resultados exibidos recebem identificadores para que cada clique possa ser ligado ao que a pessoa realmente viu. Um registro de eventos JSONL, que só recebe novos registros, impede que reenvios e reinícios contem o mesmo evento duas vezes. O DuckDB organiza consultas, produtos exibidos e compras em tabelas analíticas com definição explícita do que cada linha representa e de sua origem.
 
 ## Resultados e validação
-
-No commit de referência, o GitHub Actions aprovou 76 testes em Ubuntu e 76 em Windows. Esses testes validam o comportamento da implementação; relevância e desempenho vêm de execuções salvas separadamente.
 
 O teste pequeno, chamado `tiny`, tinha 11 modelos distintos de consulta. Busca lexical e híbrida alcançaram **0,900 NDCG@10**. Essa métrica mede o quanto os dez primeiros resultados se aproximam da ordem ideal de relevância, dando mais peso a produtos úteis nas primeiras posições; 1 representa o ideal. Consultas sem produtos relevantes ficam fora da média e são reportadas separadamente. O empate mostra que o híbrido não trouxe vantagem medida de relevância nesse teste pequeno.
 
@@ -80,4 +76,4 @@ O catálogo repete tipos controlados de produto, o vocabulário avaliado é pequ
 
 ## Explore o projeto
 
-O repositório público contém código, histórico da integração contínua, capturas de tela e resultados documentados. O README explica como gerar os dados, repetir avaliações e testes de desempenho, atualizar a camada analítica e iniciar a demo local com Docker Compose. A demo permanece local.
+O repositório público contém código, histórico da integração contínua, capturas de tela e resultados documentados. O README explica como gerar os dados, repetir avaliações e testes de desempenho, atualizar a camada analítica e rodar a interface.

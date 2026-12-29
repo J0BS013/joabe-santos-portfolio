@@ -16,14 +16,12 @@ socialImage: /social/commerce-discovery-lab.png
 imageAlt: Interfaz de Commerce Discovery Lab comparando resultados de búsqueda léxica e híbrida.
 sourceCommit: 9b6e7dfe5d69f380fb559e6144b2c6a25313bd6b
 evidence:
-  - label: "Validación"
-    value: "76 pruebas aprobadas"
   - label: "Recuperación"
     value: "Mismos productos encontrados"
   - label: "Experimento"
     value: "A/B simulado por usuario"
 scope:
-  - "Datos sintéticos y mediciones locales; la demo se ejecuta localmente."
+  - "Datos sintéticos y mediciones locales."
 ---
 
 ## Qué es este proyecto
@@ -42,7 +40,7 @@ Construí el laboratorio para poder examinar esas diferencias. El catálogo, la 
 
 Con asistencia de IA para programación, construí el motor de búsqueda en Python, un servicio FastAPI, la interfaz Streamlit, el generador de datos sintéticos, las pruebas automatizadas y la capa analítica en DuckDB. La interfaz compara la búsqueda léxica, basada en las palabras de la consulta, con la búsqueda híbrida, que combina esa puntuación con la popularidad de compras.
 
-El sistema también sugiere términos de búsqueda y recomienda productos mediante un grafo que conecta artículos comprados juntos. Los informes de evaluación y las pruebas de rendimiento vinculan la interfaz con mediciones guardadas y reproducibles. La demo interactiva se ejecuta localmente con Docker Compose.
+El sistema también sugiere términos de búsqueda y recomienda productos mediante un grafo que conecta artículos comprados juntos. Los informes de evaluación y las pruebas de rendimiento vinculan la interfaz con mediciones guardadas y reproducibles.
 
 ## Cómo funciona el sistema
 
@@ -53,8 +51,6 @@ Las estructuras de apoyo incluyen un hash map para consultar el catálogo, un tr
 La API carga una versión verificada de los datos al iniciar. Los resultados mostrados reciben identificadores para vincular cada clic con lo que la persona realmente vio. Un registro de eventos JSONL, al que solo se añaden registros, evita que los reintentos y reinicios cuenten el mismo evento dos veces. DuckDB organiza consultas, productos mostrados y compras en tablas analíticas con definiciones explícitas de lo que representa cada fila y de su origen.
 
 ## Resultados y validación
-
-En el commit de referencia, GitHub Actions aprobó 76 pruebas en Ubuntu y 76 en Windows. Estas pruebas validan el comportamiento de la implementación; la relevancia y el rendimiento proceden de ejecuciones guardadas por separado.
 
 La prueba pequeña, llamada `tiny`, contenía 11 plantillas distintas de consulta. La búsqueda léxica y la híbrida alcanzaron **0,900 NDCG@10**. Esta métrica mide cuánto se acercan los diez primeros resultados al orden ideal de relevancia, dando más peso a los productos útiles en las primeras posiciones; 1 representa el ideal. Las consultas sin productos relevantes se excluyen del promedio y se informan por separado. El empate muestra que la estrategia híbrida no aportó una ventaja medida de relevancia en esta prueba pequeña.
 
@@ -80,4 +76,4 @@ El catálogo repite tipos controlados de producto, el vocabulario evaluado es pe
 
 ## Explorar el proyecto
 
-El repositorio público contiene código, historial de integración continua, capturas y resultados documentados. El README explica cómo generar datos, repetir evaluaciones y pruebas de rendimiento, actualizar la capa analítica e iniciar la demo local con Docker Compose. La demo permanece local.
+El repositorio público contiene código, historial de integración continua, capturas y resultados documentados. El README explica cómo generar datos, repetir evaluaciones y pruebas de rendimiento, actualizar la capa analítica y ejecutar la interfaz.
