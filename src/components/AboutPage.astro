@@ -6,6 +6,11 @@ import { localizedPath, type Locale } from '../lib/i18n';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
+const disciplines = {
+  en: 'Decision science · Analytics engineering',
+  'pt-br': 'Ciência de decisão · Engenharia analítica',
+  es: 'Ciencia de decisiones · Ingeniería analítica',
+}[locale];
 const sectionLabels = locale === 'en'
   ? { method: 'Method', career: 'Career', background: 'Background' }
   : locale === 'pt-br'
@@ -57,7 +62,7 @@ const languages = locale === 'en' ? [
 
 <BaseLayout locale={locale} routePath="/about" title={`${t.nav.about} — Joabe Santos`} description={t.aboutBody[0]}>
   <header class="about-hero container">
-    <p class="eyebrow">{t.nav.about} · Decision science · Analytics engineering</p>
+    <p class="eyebrow">{t.nav.about} · {disciplines}</p>
     <h1>{t.aboutTitle}</h1>
     <div class="about-intro-grid">
       <p class="lede">{t.aboutBody[0]}</p>

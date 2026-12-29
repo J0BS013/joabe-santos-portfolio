@@ -91,7 +91,7 @@ export const copy: Record<Locale, Copy> = {
     },
     sections: {
       selected: 'Selected work',
-      selectedIntro: 'Credit decisions, subscription economics, marketplace events and product discovery with inspectable data, logic and results.',
+      selectedIntro: 'Explore how I evaluated credit approvals, tested product search, measured subscription retention and built marketplace conversion funnels.',
       scope: 'From raw data to a usable decision',
       other: 'Applied case studies',
       about: 'About',
@@ -105,9 +105,9 @@ export const copy: Record<Locale, Copy> = {
       { title: 'Test the reasoning', body: 'Reconcile balances, validate probabilities and encode business invariants as automated tests.' },
       { title: 'Deliver the decision', body: 'Expose the result through an auditable policy, dashboard or analytical model people can use.' },
     ],
-    methodIntro: 'I connect three layers that often drift apart: the data contract, the analytical method and the operational decision. The work below makes each layer inspectable through tested metrics, explicit policy logic and usable interfaces.',
+    methodIntro: 'I define the business decision first, then check whether the data and metrics can support it. Each case shows how I validated the result and where it can inform a decision.',
     aboutShort: 'I am an Associate Decision Scientist at Capgemini, working with a global insurance client and international teams. My background combines analytics engineering, decision science and applied statistics. I start by defining the decision and the cost of getting it wrong, then clarify the data, metric and evidence before optimizing the solution.',
-    workIntro: 'Six complete projects covering credit policy, subscription revenue, event processing, promotion analysis, customer segmentation and personal-data ETL. Each case shows the product, its architecture, the decisions encoded and the evidence produced.',
+    workIntro: `${caseSlugs.length} case studies on credit risk, e-commerce search, recurring revenue, event pipelines, promotions, customer segmentation, API integration and subscription pricing. See the business question, what I built and how I evaluated it.`,
     aboutTitle: 'Building evidence people can act on',
     aboutBody: [
       'I work at the intersection of analytics engineering, decision science and business strategy. Today I support a global insurance client at Capgemini, partnering with US-based product and business teams in English. Previously, I built data products and executive analytics for AB InBev’s BEES marketplace across Latin America.',
@@ -142,7 +142,7 @@ export const copy: Record<Locale, Copy> = {
     },
     sections: {
       selected: 'Projetos selecionados',
-      selectedIntro: 'Decisões de crédito, economia de assinaturas, eventos de marketplace e descoberta de produtos com dados, lógica e resultados verificáveis.',
+      selectedIntro: 'Veja como avaliei aprovações de crédito, testei a busca de produtos, medi a retenção de assinaturas e construí funis de conversão de marketplace.',
       scope: 'Do dado bruto à decisão utilizável',
       other: 'Estudos de caso aplicados',
       about: 'Sobre',
@@ -156,9 +156,9 @@ export const copy: Record<Locale, Copy> = {
       { title: 'Testar o raciocínio', body: 'Reconciliar saldos, validar probabilidades e transformar invariantes de negócio em testes automatizados.' },
       { title: 'Entregar a decisão', body: 'Apresentar o resultado em uma política, painel ou modelo analítico que possa ser auditado e usado.' },
     ],
-    methodIntro: 'Conecto três camadas que muitas vezes se afastam: o contrato dos dados, o método analítico e a decisão operacional. Os projetos abaixo mostram cada camada com métricas testadas, regras explícitas e interfaces prontas para uso.',
+    methodIntro: 'Primeiro defino a decisão de negócio. Depois verifico se os dados e as métricas podem sustentá-la. Cada case mostra como validei o resultado e em que decisão ele pode ajudar.',
     aboutShort: 'Sou Associate Decision Scientist na Capgemini e trabalho com um cliente global de seguros e equipes internacionais. Minha experiência reúne engenharia analítica, ciência de decisão e estatística aplicada. Começo definindo a decisão e o custo de errar; depois esclareço os dados, a métrica e a evidência antes de otimizar a solução.',
-    workIntro: 'Seis projetos completos sobre crédito, receita recorrente, processamento de eventos, promoções, segmentação de clientes e ETL de dados pessoais. Cada estudo de caso apresenta o produto, a arquitetura, as decisões implementadas e as evidências geradas.',
+    workIntro: `${caseSlugs.length} estudos de caso sobre risco de crédito, busca no e-commerce, receita recorrente, pipelines de eventos, promoções, segmentação de clientes, integração via API e pricing de assinaturas. Veja o problema de negócio, o que construí e como avaliei a solução.`,
     aboutTitle: 'Transformando evidências em decisões',
     aboutBody: [
       'Atuo na interseção entre analytics engineering, decision science e estratégia de negócio. Hoje apoio um cliente global de seguros na Capgemini, trabalhando em inglês com times de produto e negócio dos Estados Unidos. Antes disso, construí produtos de dados e análises executivas para o marketplace BEES da AB InBev na América Latina.',
@@ -193,7 +193,7 @@ export const copy: Record<Locale, Copy> = {
     },
     sections: {
       selected: 'Proyectos seleccionados',
-      selectedIntro: 'Decisiones de crédito, economía de suscripciones, eventos de marketplace y descubrimiento de productos con datos, lógica y resultados verificables.',
+      selectedIntro: 'Explora cómo evalué aprobaciones de crédito, probé la búsqueda de productos, medí la retención de suscripciones y construí embudos de conversión para un marketplace.',
       scope: 'Del dato bruto a una decisión utilizable',
       other: 'Casos aplicados',
       about: 'Sobre mí',
@@ -207,9 +207,9 @@ export const copy: Record<Locale, Copy> = {
       { title: 'Probar el razonamiento', body: 'Reconciliar saldos, validar probabilidades y convertir invariantes de negocio en pruebas automatizadas.' },
       { title: 'Entregar la decisión', body: 'Presentar el resultado mediante una política, un panel o un modelo analítico que pueda auditarse y utilizarse.' },
     ],
-    methodIntro: 'Conecto tres capas que suelen separarse: el contrato de datos, el método analítico y la decisión operativa. Los proyectos muestran cada capa con métricas probadas, reglas explícitas e interfaces listas para usar.',
+    methodIntro: 'Primero defino la decisión de negocio y luego compruebo si los datos y las métricas pueden sustentarla. Cada caso muestra cómo validé el resultado y qué decisión puede orientar.',
     aboutShort: 'Trabajo como Associate Decision Scientist en Capgemini con un cliente global de seguros y equipos internacionales. Mi experiencia combina ingeniería analítica, ciencia de decisiones y estadística aplicada. Comienzo definiendo la decisión y el costo de equivocarse; después aclaro los datos, la métrica y la evidencia antes de optimizar la solución.',
-    workIntro: 'Seis proyectos completos sobre crédito, ingresos recurrentes, procesamiento de eventos, promociones, segmentación de clientes y ETL de datos personales. Cada caso presenta el producto, la arquitectura, las decisiones implementadas y la evidencia generada.',
+    workIntro: `${caseSlugs.length} estudios de caso sobre riesgo crediticio, búsqueda en comercio electrónico, ingresos recurrentes, pipelines de eventos, promociones, segmentación de clientes, integración mediante API y precios de suscripción. Cada caso muestra el problema de negocio, qué construí y cómo lo evalué.`,
     aboutTitle: 'Convertir evidencia en decisiones',
     aboutBody: [
       'Trabajo en la intersección de analytics engineering, decision science y estrategia de negocio. Hoy apoyo a un cliente global de seguros en Capgemini, colaborando en inglés con equipos de producto y negocio de Estados Unidos. Antes construí productos de datos y análisis ejecutivos para el marketplace BEES de AB InBev en América Latina.',

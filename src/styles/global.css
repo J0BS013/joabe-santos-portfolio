@@ -77,7 +77,7 @@ p { margin: 0 0 1.15rem; }
 .project-showcase:nth-child(even) .project-visual { order: 2; }
 .project-visual { margin: 0; min-width: 0; transition: transform 260ms ease; }
 .project-showcase:hover .project-visual { transform: translateY(-4px); }
-.project-copy h3 { font-size: clamp(2rem, 4vw, 3.85rem); }
+.project-copy h3 { font-size: clamp(2rem, 4vw, 3.85rem); margin-bottom: var(--space-2); }
 .project-copy h3 a { color: var(--project-ink); text-decoration: none; }
 .project-copy h3 a:hover { color: var(--accent-dark); }
 .project-description { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.35; margin-block: var(--space-4); }

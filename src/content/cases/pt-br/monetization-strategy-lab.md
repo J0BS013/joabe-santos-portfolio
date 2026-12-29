@@ -4,7 +4,7 @@ slug: monetization-strategy-lab
 order: 8
 title: Laboratório de Monetização
 eyebrow: "Análise de Pricing"
-description: "Um laboratório de pricing de assinaturas que explica a variação dos pagamentos, testa previsões em semanas futuras e ajuda a planejar um experimento de renovação."
+description: "Um laboratório de pricing de assinaturas que explica a variação dos pagamentos, avalia previsões em semanas separadas para validação e ajuda a planejar um experimento de renovação."
 role: "Métricas financeiras · previsão · desenho experimental"
 year: 2026
 dataKind: restricted

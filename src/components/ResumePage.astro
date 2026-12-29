@@ -5,6 +5,7 @@ import { withBase, type Locale } from '../lib/i18n';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
+const pdfLabel = locale === 'en' ? 'PDF · 2 pages' : 'PDF · 2 páginas';
 const publicVersionLabel = locale === 'en' ? 'Public version' : locale === 'pt-br' ? 'Versão pública' : 'Versión pública';
 const publicVersionNote = locale === 'en'
   ? 'Prepared for public distribution, with the professional record, education and contact links preserved while phone details and confidential client identification are omitted.'
@@ -16,7 +17,7 @@ const publicVersionNote = locale === 'en'
   <section class="resume-page">
     <div class="container resume-shell">
       <div class="resume-main">
-        <p class="eyebrow">PDF · 2 pages</p>
+        <p class="eyebrow">{pdfLabel}</p>
         <h1>{t.resumeTitle}</h1>
         <p class="lede">{t.resumeBody}</p>
         <div class="button-row">

@@ -2,15 +2,16 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectVisual from './ProjectVisual.astro';
 import ProjectSkills from './ProjectSkills.astro';
-import { copy, otherProjects, projectLinks, selectedProjects } from '../data/site';
+import { caseSlugs, copy, otherProjects, projectLinks, selectedProjects } from '../data/site';
 import { localizedPath, type Locale } from '../lib/i18n';
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = copy[locale];
+const portfolioLabel = { en: 'Portfolio', 'pt-br': 'Portfólio', es: 'Portafolio' }[locale];
 const title = `${t.nav.work} — Joabe Santos`;
 ---
 <BaseLayout locale={locale} routePath="/work" title={title} description={t.workIntro}>
-  <header class="page-header container work-header"><p class="eyebrow">Portfolio · 01—08</p><h1>{t.nav.work}</h1><p class="lede">{t.workIntro}</p></header>
+  <header class="page-header container work-header"><p class="eyebrow">{portfolioLabel} · 01—{String(caseSlugs.length).padStart(2, '0')}</p><h1>{t.nav.work}</h1><p class="lede">{t.workIntro}</p></header>
   <section class="selected-work container" aria-label={t.sections.selected}>
     {selectedProjects[locale].map((project, index) => (
       <article class="project-showcase" data-project={project.slug}>
