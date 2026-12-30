@@ -17,8 +17,8 @@ socialImage: /social/subscription-analytics-dbt.png
 imageAlt: Subscription analytics dashboard with ending MRR, NRR, paid revenue and a monthly MRR movement bridge.
 sourceCommit: 40f74e571639a4aee525c5bbaf928ba9d7271d3a
 evidence:
-  - label: Build validation
-    value: 76 passing nodes
+  - label: Retention
+    value: Fixed cohort denominator
   - label: Metric control
     value: Reconciled MRR bridge
   - label: History
@@ -73,7 +73,7 @@ The third was to give late events a bounded lookback. A full rebuild is simple b
 
 ## Results and validation
 
-The clean-environment build completes with 76 passing dbt nodes, including models, seeds, snapshots and tests. Nodes are executable project components, so this count is not a claim of 76 separate tests. The MRR bridge explains the change between opening and closing revenue through classified movements. Snapshot execution preserves customer history. Documentation shows how the tables depend on each other, their columns and their checks.
+The MRR bridge explains the change between opening and closing revenue through classified movements. Snapshot execution preserves customer history. Documentation shows how the tables depend on each other, their columns and their checks.
 
 The dashboard shows ending MRR, net revenue retention, paid revenue, cohort retention and the movement bridge. Its figures are based on synthetic fixtures and are labeled as such. They demonstrate that the marts can support a business-facing surface without moving metric logic into Python.
 

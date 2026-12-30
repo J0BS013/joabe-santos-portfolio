@@ -17,8 +17,8 @@ socialImage: /social/subscription-analytics-dbt.png
 imageAlt: Painel de assinaturas com MRR final, NRR, receita paga e ponte mensal de movimentos de MRR.
 sourceCommit: 40f74e571639a4aee525c5bbaf928ba9d7271d3a
 evidence:
-  - label: Validação do build
-    value: 76 nós aprovados
+  - label: Retenção
+    value: Denominador fixo por coorte
   - label: Controle da métrica
     value: Movimentos de MRR reconciliados
   - label: Histórico
@@ -71,11 +71,11 @@ Modelei movimentos explicitamente em vez de inferi-los no gráfico. Assim cada c
 
 ## Resultados e validação
 
-A execução em ambiente limpo termina com 76 nós dbt aprovados, incluindo modelos, dados iniciais, snapshots e testes. A ponte de MRR reconcilia os movimentos com a variação do saldo. O snapshot preserva o histórico, e a documentação mostra a linhagem, as colunas e os testes.
+A ponte de MRR reconcilia os movimentos com a variação do saldo. O snapshot preserva o histórico, e a documentação mostra a linhagem, as colunas e os testes.
 
 O painel mostra MRR final, NRR, receita paga, retenção por coorte e a ponte de movimentos. Os valores vêm de dados sintéticos claramente identificados e demonstram o consumo dos modelos sem transferir regras de negócio para a interface.
 
-Os 76 nós são componentes executáveis do projeto, incluindo modelos e verificações; essa contagem não significa 76 testes distintos. A ponte de MRR explica a mudança entre saldos: o saldo inicial mais os movimentos deve ser igual ao saldo final. Essa reconciliação expõe diferenças antes de chegarem ao painel.
+A ponte de MRR explica a mudança entre saldos: o saldo inicial mais os movimentos deve ser igual ao saldo final. Essa reconciliação expõe diferenças antes de chegarem ao painel.
 
 ## O bug do denominador
 

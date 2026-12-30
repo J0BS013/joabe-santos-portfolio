@@ -17,8 +17,8 @@ socialImage: /social/subscription-analytics-dbt.png
 imageAlt: Panel de suscripciones con MRR final, NRR, ingresos pagados y puente mensual de movimientos.
 sourceCommit: 40f74e571639a4aee525c5bbaf928ba9d7271d3a
 evidence:
-  - label: Validación del build
-    value: 76 nodos aprobados
+  - label: Retención
+    value: Denominador fijo por cohorte
   - label: Control de métrica
     value: Puente de MRR reconciliado
   - label: Historia
@@ -71,11 +71,11 @@ Modelé los movimientos explícitamente en lugar de inferirlos en el gráfico, d
 
 ## Resultados y validación
 
-La compilación limpia termina con 76 nodos de dbt aprobados, incluidos modelos, datos iniciales, historiales y pruebas. El puente concilia los movimientos con la variación del saldo. El historial conserva los cambios y la documentación muestra dependencias, columnas y pruebas.
+El puente concilia los movimientos con la variación del saldo. El historial conserva los cambios y la documentación muestra dependencias, columnas y pruebas.
 
 El panel muestra MRR final, NRR, ingresos, retención y movimientos. Los valores proceden de datos sintéticos identificados y demuestran que los modelos finales pueden alimentar una interfaz sin trasladar la lógica de negocio.
 
-Los 76 nodos son componentes ejecutables del proyecto, incluidos modelos y verificaciones; la cifra no significa 76 pruebas distintas. El puente de MRR explica la variación entre saldos: el saldo inicial más los movimientos debe ser igual al saldo final. Esta conciliación revela diferencias antes de que lleguen al panel.
+El puente de MRR explica la variación entre saldos: el saldo inicial más los movimientos debe ser igual al saldo final. Esta conciliación revela diferencias antes de que lleguen al panel.
 
 ## El error del denominador
 
