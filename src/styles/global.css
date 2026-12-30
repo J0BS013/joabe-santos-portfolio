@@ -86,6 +86,7 @@ p { margin: 0 0 1.15rem; }
 .project-description { font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.65rem); line-height: 1.35; margin-block: var(--space-4); }
 .project-links { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; }
 .project-links > a:not(.button) { color: var(--project-ink); font-size: .9rem; font-weight: 750; }
+p.demo-wake-note { color: var(--muted); font-size: .875rem; line-height: 1.45; margin: .55rem 0 0; }
 
 /* Method and supporting work */
 .method-section { background: #eef2ec; }

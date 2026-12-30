@@ -58,6 +58,7 @@ type Copy = {
     viewCase: string;
     repository: string;
     liveDemo: string;
+    demoWakeNote: string;
     allWork: string;
   };
   scope: Array<{ title: string; body: string }>;
@@ -98,6 +99,7 @@ export const copy: Record<Locale, Copy> = {
       viewCase: 'Read case study',
       repository: 'Repository',
       liveDemo: 'Live demo',
+      demoWakeNote: 'If Streamlit is asleep, click “Yes, get this app back up!” and wait for the demo to load.',
       allWork: 'View all work',
     },
     scope: [
@@ -149,6 +151,7 @@ export const copy: Record<Locale, Copy> = {
       viewCase: 'Ver estudo de caso',
       repository: 'Repositório',
       liveDemo: 'Demo ao vivo',
+      demoWakeNote: 'Se o Streamlit estiver em repouso, clique em “Yes, get this app back up!” e aguarde a demo carregar.',
       allWork: 'Ver todos os projetos',
     },
     scope: [
@@ -200,6 +203,7 @@ export const copy: Record<Locale, Copy> = {
       viewCase: 'Leer caso',
       repository: 'Repositorio',
       liveDemo: 'Demo en vivo',
+      demoWakeNote: 'Si Streamlit está en reposo, haz clic en “Yes, get this app back up!” y espera a que se cargue la demo.',
       allWork: 'Ver todos los proyectos',
     },
     scope: [

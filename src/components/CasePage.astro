@@ -41,6 +41,6 @@ const labels = locale === 'en'
       <p class="eyebrow">{labels.contents}</p>
       <nav><ul>{headings.filter((heading) => heading.depth === 2).map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ul></nav>
     </aside>
-    <article class="prose"><Content /><div class="button-row">{data.repoUrl && <a class="button" href={data.repoUrl}>{t.sections.repository} ↗</a>}{data.demoUrl && <a class="button secondary" href={data.demoUrl}>{t.sections.liveDemo} ↗</a>}<a class="button secondary" href={localizedPath(locale, '/work')}>{t.nav.work} →</a></div></article>
+    <article class="prose"><Content /><div class="button-row">{data.repoUrl && <a class="button" href={data.repoUrl}>{t.sections.repository} ↗</a>}{data.demoUrl && <a class="button secondary" href={data.demoUrl} aria-describedby="demo-note">{t.sections.liveDemo} ↗</a>}<a class="button secondary" href={localizedPath(locale, '/work')}>{t.nav.work} →</a></div>{data.demoUrl && <p class="demo-wake-note" id="demo-note">{t.sections.demoWakeNote}</p>}</article>
   </div>
 </BaseLayout>

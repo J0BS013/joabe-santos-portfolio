@@ -69,9 +69,10 @@ const sectionEyebrows = locale === 'en'
             <p class="project-description">{project.description}</p>
             <div class="project-links">
               <a class="button compact" href={localizedPath(locale, `/work/${project.slug}`)}>{t.sections.viewCase} <span aria-hidden="true">→</span></a>
-              {projectLinks[project.slug].demo && <a href={projectLinks[project.slug].demo}>{t.sections.liveDemo} ↗</a>}
+              {projectLinks[project.slug].demo && <a href={projectLinks[project.slug].demo} aria-describedby={`demo-note-${project.slug}`}>{t.sections.liveDemo} ↗</a>}
               {projectLinks[project.slug].repo && <a href={projectLinks[project.slug].repo}>{t.sections.repository} ↗</a>}
             </div>
+            {projectLinks[project.slug].demo && <p class="demo-wake-note" id={`demo-note-${project.slug}`}>{t.sections.demoWakeNote}</p>}
           </div>
         </div>
       </article>
